@@ -55,7 +55,7 @@ profile:
     - { label: "LinkedIn",       icon: "linkedin",       url: "https://www.linkedin.com/in/shakhawat--hossain" }
     - { label: "Google Scholar", icon: "google-scholar", url: "" }
     - { label: "ResearchGate",   icon: "researchgate",   url: "" }
-    - { label: "ORCID",          icon: "orcid",          url: "" }
+    - { label: "ORCID",          icon: "orcid",          url: "https://orcid.org/0009-0007-4481-8110" }
   # Optional: upload a public CV (e.g. assets/cv.pdf) and write its path here.
   cv: ""
   hobbies: ["Nature photography", "Hiking", "Travelling", "Learning & teaching"]
