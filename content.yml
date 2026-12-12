@@ -129,7 +129,7 @@ research:
 
   # Reports, plans and datasets you produced or contributed to.
   outputs:
-    - { type: "Guideline",       title: "Guidelines for nature-based slope stabilization and ecological restoration in the Rohingya camps and host areas, Cox's Bazar", role: "Co-lead", year: "In preparation", project: "rohingya-nbs" }
+    - { type: "Guideline",       title: "Guidelines for nature-based slope stabilization and ecological restoration in the Rohingya camps and host areas, Cox's Bazar", role: "Co-Project Leader", year: "In preparation", project: "rohingya-nbs" }
     - { type: "Management plan", title: "Integrated Forest Management Plan 2026–2035, Madhupur Sal Forest", role: "Team leader, Natural Forest Management Circle · shared with the Bangladesh Forest Department", year: "2026", project: "madhupur-ifmp" }
     - { type: "Technical report", title: "Flora diversity monitoring and carbon assessment of the Korean Export Processing Zone", role: "Contributor", year: "2026", project: "kepz-carbon" }
     - { type: "Dataset & study",  title: "Regional dataset of nature-based solution elements for mangrove restoration pre-feasibility, southeastern coast", role: "Contributor", year: "2024", project: "mangrove-nbs" }
@@ -179,13 +179,21 @@ publications: []
 #  category: used by the filter buttons on the Projects page.
 #  themes:   ids from research → themes (links projects to research themes).
 #  site:     id of a pin in field_sites (map).
+#  problem:  (optional) the problem the project dealt with. One paragraph, or
+#            several separated by a blank line. Shown as "The challenge".
+#  solution: (optional) what you and the team brought to solve it.
+#            Shown as "The solution".
+#  results:  (optional) list of results or outputs, e.g.
+#            results:
+#              - "Mapped 120 ha of landslide-prone slopes"
+#            Shown as "Results", just above the photos.
 # ---------------------------------------------------------------------
 projects:
   - id: rohingya-nbs
     title: "Developing Guidelines on Nature-based Slope Stabilization and Ecological Restoration in the Rohingya Camps and Surrounding Host Areas, Cox's Bazar"
     short_title: "Nature-based slope stabilization & ecological restoration, Cox's Bazar"
-    role: "Co-lead"
-    period: "Ongoing"
+    role: "Co-Project Leader"
+    period: "Sep 2026 – ongoing"
     status: "Ongoing"
     location: "Rohingya camps & host communities, Ukhia–Teknaf, Cox's Bazar"
     site: rohingya
@@ -193,17 +201,71 @@ projects:
     themes: [nbs, ecology, biodiversity, nrm, climate]
     featured: true
     partners:
-      - { role: "Supported by", name: "Department of Environment (DoE), Government of Bangladesh" }
-      - { role: "Funded by",    name: "The World Bank" }
-    summary: "Practical, nature-based guidance for stabilizing hill slopes and restoring degraded ecosystems in one of Bangladesh's most ecologically pressured landscapes."
+      - { role: "Funded by",      name: "Food and Agriculture Organization of the United Nations (FAO)" }
+      - { role: "Implemented by", name: "Center for Environmental and Geographic Information Services (CEGIS)" }
+    summary: "An updated, evidence-based guideline for using nature-based measures to stabilize hill slopes and bring back ecological function in and around the Rohingya camps."
+    problem: |
+      The hills of Ukhia and Teknaf are highly prone to erosion and landslides. Since the Rohingya influx in 2017–18, large areas of reserved and protected forest have been cleared and degraded for settlement, leaving slopes bare and unstable.
+
+      With heavier rains under a changing climate, landslides in and around the camps cause deaths and property losses almost every monsoon, including this year.
+    solution: |
+      FAO had already set out a technical specification and a site development catalogue for land stabilization and ecological restoration in the camps, built on several years of analysis and FAO and IOM assessment data.
+
+      This project updates that guidance to focus on area- and site-specific risk, matching each kind of site and hazard with the nature-based interventions best suited to stabilize the land and restore the degraded ecosystem.
     scope:
-      - "Environmental impact and damage assessment of the camps and surrounding host areas"
-      - "Identification of site-appropriate ecological restoration options"
-      - "Feasibility assessment of nature-based slope stabilization measures"
-      - "Development of implementation guidelines"
+      - "Review of the existing technical specification and site development catalogue for slope risk and interventions"
+      - "Site- and hazard-specific risk assessment"
+      - "Nature-based and vegetation-based slope stabilization options"
+      - "Guidance on long-term maintenance and local capacity"
+      - "Draft and final guideline"
     contributions:
-      - "Co-leading the project team across assessment, analysis and guideline development."
-    methods: ["Environmental impact assessment", "Damage assessment", "Restoration feasibility", "Nature-based solutions"]
+      - "Served as Co-Project Leader, managing and coordinating all project activities through to completion."
+      - "Designed the vegetation-based slope stabilization interventions."
+      - "Wrote the technical input on species selection and silvicultural management for the guideline."
+      - "Contributed to the sections on long-term maintenance and building local capacity."
+    results:
+      - "Draft guideline prepared and reviewed."
+      - "Final guideline on nature-based slope stabilization and ecological restoration prepared."
+    methods: ["Nature-based solutions", "Slope stabilization", "Species selection", "Silviculture", "Ecological restoration"]
+    captions: []
+
+  # From Shakhawat's call, 12 Dec.
+  - id: coxs-damage-assessment
+    title: "Environmental Impact and Damage Assessment, Ecological Restoration Options and Feasibility Assessment of the Rohingya Influx Areas and Surrounding Ecologically Sensitive Areas"
+    short_title: "Environmental impact & damage assessment and restoration options, Rohingya influx areas"
+    role: "Co-Leader"
+    period: "Sep 2026 – ongoing"
+    status: "Ongoing"
+    location: "Ukhia–Teknaf and surrounding host areas, Cox's Bazar; Bhasan Char, Noakhali"
+    site: rohingya
+    category: "Restoration & NbS"
+    themes: [ecology, biodiversity, nrm, nbs]
+    featured: false
+    partners:
+      - { role: "Funded by",      name: "World Bank" }
+      - { role: "Commissioned by", name: "Department of Environment (DoE), Government of Bangladesh" }
+      - { role: "Implemented by", name: "Center for Environmental and Geographic Information Services (CEGIS)" }
+    summary: "Assessing the environmental impact and damage around the Rohingya camps and in nearby protected and ecologically critical areas, and testing which restoration options are feasible."
+    problem: |
+      Since the mass influx of Rohingya people in 2017–18, the ecological condition of Ukhia, Teknaf, Bhasan Char and the surrounding host areas has been badly degraded.
+
+      The damage reaches beyond the camps into some of the country's most sensitive places: the ecologically critical areas of St. Martin's Island, the Teknaf Peninsula and Sonadia Island, and the protected areas of Himchari National Park, Inani National Park and Teknaf Wildlife Sanctuary.
+    scope:
+      - "Environmental impact assessment of the influx areas in Ukhia, Teknaf and Bhasan Char, and the surrounding host areas"
+      - "Environmental damage assessment, including the ecologically critical areas (St. Martin's Island, Teknaf Peninsula, Sonadia Island) and protected areas (Himchari NP, Inani NP, Teknaf Wildlife Sanctuary)"
+      - "Ecological restoration options for the damaged areas"
+      - "Feasibility assessment of those restoration options"
+    solution: |
+      The study measures how far the environment has been damaged across the influx area, the host communities and the nearby protected and ecologically critical areas, then sets out ecological restoration options and checks which of them are practical to carry out.
+    contributions:
+      - "Co-Leader, coordinating and managing the whole project with the Department of Environment and the CEGIS team."
+      - "Leading the ecological restoration part: identifying restoration options for degraded forest and habitats and assessing their feasibility."
+      - "Took part in the reconnaissance and the inception report, and in the inception workshop with the Department of Environment."
+    results:
+      - "Reconnaissance completed and inception report submitted."
+      - "Inception workshop held at the Department of Environment to validate the report and the plan for the full study."
+      - "Full damage assessment, restoration options and feasibility study under way."
+    methods: ["Environmental impact assessment", "Damage assessment", "Restoration planning", "Feasibility study"]
     captions: []
 
   - id: kepz-carbon
@@ -222,15 +284,22 @@ projects:
       - { role: "For",            name: "Korean Export Processing Zone (KEPZ) Co., Bangladesh" }
       - { role: "Supervisor",     name: "Prof. Dr. Mohammad Mosharraf Hossain" }
     summary: "Monitoring plant diversity and quantifying the total carbon stock of the vegetation, litter and soils of a large green industrial zone."
+    problem: |
+      KEPZ is a large green industrial zone, and it needed a clear, up-to-date picture of the plants growing across its planted and natural areas and of how much carbon its vegetation, litter and soils hold.
+    solution: |
+      We combined geospatial analysis of the zone's green cover with a field inventory of its trees and plants, and tested soil, litter and water samples in the lab. From this we estimated the total carbon stock and assessed the state of biodiversity across the zone.
     scope:
-      - "Inventory of tree and plant diversity across the zone"
+      - "Inventory of tree and plant diversity across planted and natural vegetation"
       - "Estimation of total carbon stocks in biomass, litter and soil"
       - "Environmental quality assessment of soil, litter and water"
     contributions:
-      - "Designed the sampling with geospatial analysis and trained field teams on inventory protocols."
-      - "Coordinated technical and logistical planning of field campaigns."
-      - "Performed laboratory analysis of soil, litter and water samples."
-      - "Analysed inventory data for carbon stock and biodiversity status and contributed to the report."
+      - "Analysed the zone's green cover with geospatial tools and designed the sampling for the vegetation inventory."
+      - "Coordinated field logistics and trained the field teams on inventory data collection and reporting."
+      - "Analysed soil, litter and water samples in the laboratory and contributed to the environmental assessment."
+      - "Assessed carbon stocks and biodiversity status and contributed to the final report."
+    results:
+      - "Covered 45 sample plots and 27 transect plots across the zone."
+      - "Carbon stock and biodiversity assessment of the zone completed and reported to KEPZ."
     methods: ["Forest inventory", "Carbon stock assessment", "Soil & litter analysis", "Biodiversity assessment"]
     captions: []
 
@@ -246,16 +315,58 @@ projects:
     themes: [nrm, ecology, biodiversity]
     featured: true
     partners:
+      - { role: "Prepared at",  name: "Institute of Forestry and Environmental Sciences, University of Chittagong" }
       - { role: "Shared with", name: "Bangladesh Forest Department" }
     summary: "A ten-year integrated plan for one of Bangladesh's most threatened plain-land natural Sal forests."
+    problem: |
+      Madhupur Sal Forest is one of the most threatened plain-land natural forests in Bangladesh, and it needed a long-term plan to guide its restoration and protection.
+    solution: |
+      A ten-year integrated management plan that sets out restoration, plantation and protection prescriptions, with phased implementation and arrangements for monitoring progress.
     scope:
       - "Assessment of the current condition of the natural Sal forest"
-      - "Management prescriptions for the natural forest management circle"
-      - "A ten-year implementation framework (2026–2035)"
+      - "Restoration, plantation and protection prescriptions for the natural forest management circle"
+      - "A phased ten-year implementation and monitoring framework (2026–2035)"
     contributions:
-      - "Led the Natural Forest Management Circle team in preparing the plan."
-      - "Shared the plan with the Bangladesh Forest Department for implementation."
+      - "Led the Natural Forest Management Circle team that prepared the plan."
+      - "Set out the restoration, plantation and protection prescriptions, with phased implementation and monitoring."
+    results:
+      - "Ten-year integrated forest management plan (2026–2035) completed."
+      - "Plan shared with the Bangladesh Forest Department for implementation."
     methods: ["Forest management planning", "Sal forest ecology"]
+    captions: []
+
+  - id: greenspace-lst
+    title: "Spatially Varying Effects of Greenspace Amount and Fragmentation on Land Surface Temperature in a South Asian Megacity"
+    short_title: "Greenspace and urban heat, Dhaka"
+    role: "Research Assistant (B.Sc. dissertation)"
+    period: "Jun – Nov 2025"
+    status: "Completed"
+    location: "Dhaka district, all upazilas"
+    site: dhaka
+    category: "Remote Sensing & GIS"
+    themes: [climate, ecology]
+    partners:
+      - { role: "Carried out at", name: "Institute of Forestry and Environmental Sciences, University of Chittagong" }
+    summary: "Finding where green cover cools Dhaka the most, across the whole district and all its upazilas."
+    problem: |
+      Dhaka, like other fast-growing South Asian megacities, is getting hotter as green space is lost and broken up. Planners need to know not just how much greenery matters, but where it does the most to keep the city cool.
+    solution: |
+      A Google Earth Engine workflow for Random Forest land-cover mapping and Landsat 9 land surface temperature, combined with landscape metrics for greenspace amount and fragmentation. Geographically weighted regression and variance partitioning then showed how the cooling effect changes from place to place.
+    scope:
+      - "Land-use/land-cover classification with Random Forest"
+      - "Land surface temperature retrieval from Landsat 9"
+      - "Greenspace amount and fragmentation metrics"
+      - "Spatial modelling with geographically weighted regression"
+    contributions:
+      - "Built the Google Earth Engine workflow for land-cover classification and surface temperature retrieval."
+      - "Measured greenspace amount and fragmentation with landscape metrics and mapped urban heat hotspots."
+      - "Ran geographically weighted regression and variance partitioning in R."
+      - "Made the maps in QGIS and drafted the report and manuscript."
+    results:
+      - "Urban heat hotspots across Dhaka district mapped, and the places where green cover cools the city most identified."
+      - "Findings point to where urban greening should be prioritized."
+      - "Manuscript prepared and submitted; see Research."
+    methods: ["Google Earth Engine", "Random Forest", "Land surface temperature", "Landscape metrics", "Geographically weighted regression"]
     captions: []
 
   - id: mangrove-nbs
@@ -269,17 +380,25 @@ projects:
     category: "Restoration & NbS"
     themes: [nbs, biodiversity, climate, nrm]
     partners:
-      - { role: "With",      name: "Center for People and Environ" }
+      - { role: "Implemented by", name: "Center for People and Environ (CPE)" }
       - { role: "Programme", name: "BRAC Climate Change Programme" }
     summary: "Assessing coastal mangroves and nature-based solution options to inform where and how mangroves can be restored."
+    problem: |
+      Mangroves along the southeastern coast protect people and land from storms and erosion, but restoring them only works when you know the state of the existing forest and which sites and approaches suit each stretch of coast.
+    solution: |
+      A pre-feasibility assessment that looked at the condition of existing mangroves and possible restoration sites, pulled nature-based solution elements together into one regional dataset, and checked soil and water conditions alongside the views of local officials.
     scope:
-      - "Condition assessment of existing coastal mangroves"
-      - "Regional dataset of potential nature-based solution elements"
+      - "Condition assessment of existing coastal mangroves and potential restoration sites"
+      - "Regional dataset of nature-based solution elements"
       - "Consultation with local administration and the Forest Department"
     contributions:
-      - "Assessed the condition of existing mangroves in the field."
-      - "Identified and compiled potential NbS elements for a regional dataset."
-      - "Conducted FGDs and KIIs; tested soil and water samples, analysed data and presented the study."
+      - "Assessed the condition of existing coastal mangroves and potential restoration sites in the field."
+      - "Identified nature-based solution elements and compiled them into a regional dataset."
+      - "Ran FGDs and KIIs with local administration and Forest Department officials."
+      - "Tested soil and water samples, analysed the data and presented the findings."
+    results:
+      - "Regional dataset of nature-based solution elements for mangrove restoration compiled."
+      - "Findings presented to the project team."
     methods: ["Mangrove assessment", "Soil & water testing", "FGD & KII"]
     captions: []
 
@@ -294,18 +413,24 @@ projects:
     category: "Ecosystem Services"
     themes: [ecology, climate, nrm]
     partners:
-      - { role: "Funded by",    name: "Ministry of Environment, Forest and Climate Change (MoEFCC)" }
-      - { role: "Supported by", name: "USDA Forest Service COMPASS Program" }
+      - { role: "Funded by",    name: "US Forest Service, through the COMPASS Program" }
+      - { role: "With",         name: "Ministry of Environment, Forest and Climate Change (MoEFCC)" }
       - { role: "Part of",      name: "PhD research of Dr. Rajasree Nandi, IFESCU" }
     summary: "A city-wide inventory of urban trees and the ecosystem services they provide, using the i-Tree Eco model."
+    problem: |
+      To plan and look after its urban trees, a city first needs to know which trees it has and what they do for the people living there, from cleaning the air to storing carbon and slowing stormwater.
+    solution: |
+      A plot-based inventory of street, park and homestead trees across Chittagong City Corporation, run through the i-Tree Eco model to estimate species composition and ecosystem services, alongside surveys of residents and city stakeholders.
     scope:
-      - "Plot-based inventory of urban trees"
+      - "Plot-based inventory of street, park and homestead trees"
       - "Ecosystem service estimation with i-Tree Eco"
-      - "Household survey, FGDs and KIIs with city stakeholders"
+      - "Household survey, FGDs and KIIs with residents and city stakeholders"
     contributions:
-      - "Designed sampling methods and collected inventory data."
-      - "Entered and processed inventory data in i-Tree Eco."
-      - "Conducted household surveys, FGDs and KIIs."
+      - "Designed the plot-based sampling and measured trees across the city."
+      - "Entered and processed the inventory data in i-Tree Eco."
+      - "Conducted household surveys, FGDs and KIIs on urban tree benefits and management."
+    results:
+      - "Species composition and ecosystem services (air pollution removal, carbon storage, avoided runoff) estimated with i-Tree Eco."
     methods: ["i-Tree Eco", "Urban forest inventory", "Social survey"]
     captions: []
 
@@ -390,7 +515,7 @@ projects:
       - "Design and establishment of a Miyawaki forest"
       - "Ongoing maintenance and management"
     contributions:
-      - "Helped design, plant and manage the forest."
+      - "Took part in designing, establishing and managing a Miyawaki-method native forest on campus."
     methods: ["Miyawaki method", "Native species planting"]
     captions: []
 
@@ -411,7 +536,7 @@ projects:
       - "Removal of targeted invasive alien plant species"
       - "Support for native vegetation recovery"
     contributions:
-      - "Led the GreenWave team in planning and carrying out removals."
+      - "Led the GreenWave team that removed invasive alien plants to help native vegetation recover on campus."
     methods: ["Invasive species management", "Ecological restoration"]
     captions: []
 
@@ -437,7 +562,7 @@ experience:
       - "Train and facilitate research teams in field data collection across diverse study areas."
       - "Prepare technical reports and communicate evidence to policymakers, ministries, NGOs, INGOs, researchers and local communities."
       - "Organize national and regional trainings and workshops on ecological conservation and restoration."
-    projects: []
+    projects: [rohingya-nbs, coxs-damage-assessment]
     captions: []
 
   - id: bfri
@@ -488,7 +613,7 @@ experience:
       - "Designed the study and carried out an extensive literature review."
       - "Processed satellite data, mapped land cover and analysed landscape patterns."
       - "Prepared technical reports and the final manuscript; see [Research](research.html#current)."
-    projects: []
+    projects: [greenspace-lst]
     captions: []
 
   - id: cpe-mangrove

@@ -421,6 +421,9 @@ export function projects(d) {
   return { html, after() { filters(document.querySelector('.filters'), document.querySelector('.pgrid')); } };
 }
 
+// problem / solution may be one string or a list of paragraphs
+const toParas = (v) => (Array.isArray(v) ? v : has(v) ? String(v).split(/\n\s*\n/) : []).filter((x) => has(x));
+
 function projectDetail(d, id) {
   const all = list(d.projects);
   const i = all.findIndex((p) => p.id === id);
@@ -455,6 +458,16 @@ function projectDetail(d, id) {
         <aside class="side"><span class="kicker">Scope</span><h2>What the project <em>covers</em></h2></aside>
         <ol class="scope">${list(p.scope).map((s) => `<li class="fade-up">${fmt(s)}</li>`).join('')}</ol>
       </div>` : ''}
+      ${toParas(p.problem).length ? `
+      <div class="split2">
+        <aside class="side"><span class="kicker">The challenge</span><h2>What needed <em>solving</em></h2></aside>
+        <div class="prose">${toParas(p.problem).map((x) => `<p class="fade-up">${fmt(x)}</p>`).join('')}</div>
+      </div>` : ''}
+      ${toParas(p.solution).length ? `
+      <div class="split2">
+        <aside class="side"><span class="kicker">The solution</span><h2>What we <em>brought</em></h2></aside>
+        <div class="prose">${toParas(p.solution).map((x) => `<p class="fade-up">${fmt(x)}</p>`).join('')}</div>
+      </div>` : ''}
       ${list(p.contributions).length || list(p.methods).length ? `
       <div class="split2">
         <aside class="side"><span class="kicker">Contribution</span><h2>My <em>role</em></h2><p>${esc(p.role || '')}</p></aside>
@@ -463,6 +476,11 @@ function projectDetail(d, id) {
           ${list(p.methods).length ? `<div class="label" style="margin-top:28px">Approach</div><div class="inline-tags fade-up">${list(p.methods).map((m) => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
           ${themes.length ? `<div class="label" style="margin-top:28px">Research themes</div><div class="tagline fade-up">${themes.map((t) => `<span><a class="ulink" href="research.html#theme-${esc(t.id)}">${esc(t.title)}</a></span>`).join('')}</div>` : ''}
         </div>
+      </div>` : ''}
+      ${list(p.results).length ? `
+      <div class="split2">
+        <aside class="side"><span class="kicker">Results</span><h2>What came <em>out of it</em></h2></aside>
+        <ul class="leafs">${list(p.results).map((r) => `<li class="fade-up">${fmt(r)}</li>`).join('')}</ul>
       </div>` : ''}
       ${gallerySection('From the <em>field</em>', folder, p.captions)}
       ${site || roles.length ? `
