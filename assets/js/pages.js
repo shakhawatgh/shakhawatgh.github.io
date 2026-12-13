@@ -296,7 +296,7 @@ export function about(d) {
   ${lead.length ? `
   <section class="section alt">
     <div class="wrap split2">
-      <aside class="side"><span class="kicker">Beyond research</span><h2>Leadership <em>&amp; outreach</em></h2><p>Student leadership, climate action and community education.</p></aside>
+      <aside class="side"><span class="kicker">Beyond research</span><h2>Leadership and <em>Extracurricular Activities</em></h2><p>Student leadership, climate action and community education.</p></aside>
       <div class="lrows icons">
         ${lead.map((l) => `<div class="fade-up"><span class="ic">${icon(l.icon || 'users')}</span><div><h4>${esc(l.title)}</h4><span class="sub">${esc(l.org)}${has(l.text) ? `<br>${fmt(l.text)}` : ''}</span></div><span class="y">${esc(l.period || '')}</span></div>`).join('')}
       </div>

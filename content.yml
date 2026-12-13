@@ -918,10 +918,13 @@ awards:
 #  LEADERSHIP & OUTREACH (About page)
 # ---------------------------------------------------------------------
 leadership:
-  - { title: "Assistant General Secretary",   org: "Masterda Surja Sen Hall Students' Union, University of Chittagong", period: "2025 – present", icon: "users",     text: "Elected with the highest number of student votes." }
-  - { title: "Team Leader",                   org: "YPSA · Building Agency for Youth in Climate Action",                 period: "2023 – 2024",    icon: "droplets",  text: "Led a waste and water-saving campaign in Chittagong City that avoided about 6,471 litres of daily water wastage." }
-  - { title: "Volunteer",                     org: "Institute of Informatics and Development (IID)",                     period: "2023 – 2024",    icon: "landmark",  text: "Organised the \"Youth Inclusion in Democracy\" campaign on campus." }
-  - { title: "Founder, Enlightened Window",   org: "Shahrasti, Chandpur",                                                period: "2020 – 2021",    icon: "lightbulb", text: "Free technical education for rural students during COVID-19." }
+  - { title: "Assistant General Secretary",                   org: "Masterda Surja Sen Hall Students' Union, University of Chittagong", period: "2025 – present", icon: "users",     text: "Elected with the highest number of student votes." }
+  - { title: "Team Leader, Natural Forest Management Circle", org: "Integrated Forest Management Plan, Madhupur Sal Forest",             period: "2025 – 2026",    icon: "trees",     text: "Led the team that drafted the natural forest management plan and shared it with the Forest Department." }
+  - { title: "Team Leader, GreenWave",                        org: "EcoRevive CU, University of Chittagong",                               period: "2025",           icon: "sprout",    text: "Led the team removing invasive plants so native vegetation could recover on campus." }
+  - { title: "Volunteer",                                     org: "Teijin–IFESCU Miyawaki Forest Project",                                period: "2023 – 2025",    icon: "leaf",      text: "Helped design, establish and manage the campus Miyawaki forest." }
+  - { title: "Team Leader",                                   org: "YPSA · Building Agency for Youth in Climate Action",                   period: "2023 – 2024",    icon: "droplets",  text: "Led a save water campaign in Chittagong City that cut about 6,471 litres of daily water wastage." }
+  - { title: "Volunteer, Youth for Policy",                   org: "Institute of Informatics and Development (IID)",                       period: "2023 – 2024",    icon: "landmark",  text: "Organised the \"Youth Inclusion in Democracy\" campaign, powered by Youth for Policy, on the University of Chittagong campus." }
+  - { title: "Founder, Enlightened Window",                   org: "Shahrasti, Chandpur",                                                  period: "2020 – 2021",    icon: "lightbulb", text: "Free technical education for rural students during COVID-19, recognised with the Youth for the Society Award." }
 
 languages:
   - { name: "Bengali", level: "Native" }
