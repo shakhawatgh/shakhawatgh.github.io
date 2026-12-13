@@ -19,7 +19,7 @@ site:
 
 settings:
   # Photos are discovered automatically: 1.jpg, 2.jpg, 3.jpg … up to this number.
-  max_photos_per_page: 12
+  max_photos_per_page: 20
 
 # ---------------------------------------------------------------------
 #  PROFILE
@@ -301,7 +301,20 @@ projects:
       - "Covered 45 sample plots and 27 transect plots across the zone."
       - "Carbon stock and biodiversity assessment of the zone completed and reported to KEPZ."
     methods: ["Forest inventory", "Carbon stock assessment", "Soil & litter analysis", "Biodiversity assessment"]
-    captions: []
+    captions:
+      - "The survey team beside one of the zone's large old trees"
+      - "Scanning the canopy with binoculars to identify tree species"
+      - "Recording large trees inside a sample plot"
+      - "Measuring tree girth at breast height for the carbon estimates"
+      - "Talking through the plot layout with the team in the field"
+      - "Dense mixed vegetation in one of the zone's green patches"
+      - "Project meeting with the team"
+      - "Walking a transect through the forest patch"
+      - "Pushing through thick undergrowth to the next plot"
+      - "Sorting and labelling field samples in the lab"
+      - "The survey team in the field"
+      - "Checking regeneration in the understorey"
+      - "Working session on the data and reports"
 
   - id: madhupur-ifmp
     title: "Integrated Forest Management Plan (2026–2035) for the Madhupur Sal Forest"

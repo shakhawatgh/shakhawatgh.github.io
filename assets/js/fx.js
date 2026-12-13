@@ -218,6 +218,61 @@ export function lightbox(figures) {
   lb.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) show(i + (e.clientX < sx ? 1 : -1)); sx = null; });
 }
 
+/* ---------------------------------------------------------------- showcase: auto slideshow + staggered grid */
+export function showcase(root, gridFigs = []) {
+  // Grid photos rise in one by one as they scroll into view.
+  if (reduced || !('IntersectionObserver' in window)) gridFigs.forEach((f) => f.classList.add('in'));
+  else {
+    const gio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); gio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.15 });
+    gridFigs.forEach((f) => gio.observe(f));
+  }
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.sc-slide')];
+  const bars = [...root.querySelectorAll('.sc-bars > span')];
+  const thumbs = [...root.querySelectorAll('.sc-thumb')];
+  const count = root.querySelector('.sc-count b');
+  const playBtn = root.querySelector('.sc-play');
+  const n = slides.length, HOLD = 2000;
+  let i = 0, playing = !reduced, hover = false, visible = false, timer = null, t0 = 0, left = HOLD;
+  const load = (k) => { const sl = slides[(k + n) % n], im = sl.querySelector('img[data-src]'); if (im) { sl.style.setProperty('--photo', `url('${im.dataset.src}')`); im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+  const loadThumbs = () => thumbs.forEach((b) => { const im = b.querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
+  const running = () => playing && !hover && visible && !document.hidden;
+  const paint = () => {
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+    thumbs.forEach((b, k) => b.classList.toggle('is-on', k === i));
+    bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.classList.remove('run', 'held'); b.style.removeProperty('--left'); });
+    count.textContent = String(i + 1).padStart(2, '0');
+    const t = thumbs[i]; if (t) t.parentElement.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.clientWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
+    load(i + 1); load(i + 2);
+  };
+  const stop = () => { if (timer) { clearTimeout(timer); timer = null; left = Math.max(0, left - (performance.now() - t0)); } const b = bars[i]; if (b && b.classList.contains('run')) { b.style.setProperty('--left', left / HOLD); b.classList.remove('run'); b.classList.add('held'); } };
+  const start = () => {
+    if (timer || !running()) return;
+    const b = bars[i]; b.classList.remove('held'); void b.offsetWidth;
+    b.style.setProperty('--dur', `${left}ms`); b.style.setProperty('--from', 1 - left / HOLD); b.classList.add('run');
+    t0 = performance.now(); timer = setTimeout(() => { timer = null; go(i + 1); }, left);
+  };
+  const go = (k) => { stop(); i = (k + n) % n; left = HOLD; paint(); start(); };
+  const sync = () => { running() ? start() : stop(); };
+  const setPlay = (v) => { playing = v; root.classList.toggle('paused', !v); playBtn.setAttribute('aria-label', v ? 'Pause slideshow' : 'Play slideshow'); sync(); };
+  root.querySelector('.sc-prev').onclick = () => go(i - 1);
+  root.querySelector('.sc-next').onclick = () => go(i + 1);
+  playBtn.onclick = () => setPlay(!playing);
+  thumbs.forEach((b, k) => { b.onclick = () => go(k); });
+  let swiped = false;
+  slides.forEach((s, k) => { s.addEventListener('click', () => { if (!swiped) gridFigs[k]?.click(); swiped = false; }); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); if (e.key === ' ' && e.target === root) { e.preventDefault(); setPlay(!playing); } });
+  let sx = null;
+  root.addEventListener('pointerdown', (e) => { sx = e.clientX; swiped = false; }, { passive: true });
+  root.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 45) { swiped = true; go(i + (e.clientX < sx ? 1 : -1)); } sx = null; });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loadThumbs(); sync(); }, { threshold: 0.35 }).observe(root);
+  else { visible = true; loadThumbs(); }
+  root.classList.toggle('paused', !playing);
+  if (!playing) playBtn.setAttribute('aria-label', 'Play slideshow');
+  paint(); sync();
+}
+
 /* ---------------------------------------------------------------- project filters (FLIP) */
 export function filters(bar, grid) {
   if (!bar || !grid) return;

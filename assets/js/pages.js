@@ -3,7 +3,7 @@ import {
   esc, has, list, fmt, icon, arrow, linkify, ext, splitWords, params,
   art, catColor, catIcon, projectFolder, roleFolder, discoverGallery, hydrateMedia,
 } from './lib.js';
-import { reveal, scrollWords, fireflies, lightbox, filters, buildMap, toast } from './fx.js';
+import { reveal, scrollWords, fireflies, lightbox, filters, buildMap, toast, showcase } from './fx.js';
 
 /* ================================================================ data helpers */
 const byId = (arr, id) => list(arr).find((x) => x.id === id);
@@ -95,6 +95,27 @@ function gallerySection(title, folder, captions) {
   </div>`;
 }
 
+function showcaseHtml(photos, caps) {
+  const n = photos.length, pad = (x) => String(x).padStart(2, '0');
+  return `
+  <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Field photo slideshow" tabindex="0">
+    <div class="sc-stage">
+      ${photos.map((u, i) => `<figure class="sc-slide${i === 0 ? ' is-on' : ''}" aria-hidden="${i !== 0}"${i < 2 ? ` style="--photo:url('${esc(u)}')"` : ''}>
+        <img ${i < 2 ? 'src' : 'data-src'}="${esc(u)}" alt="${esc(caps[i] || `Photo ${i + 1}`)}" decoding="async">
+        ${has(caps[i]) ? `<figcaption><span class="sc-num">${pad(i + 1)}</span>${esc(caps[i])}</figcaption>` : ''}
+      </figure>`).join('')}
+      <div class="sc-controls">
+        <span class="sc-count" aria-live="polite"><b>01</b> / ${pad(n)}</span>
+        <button class="sc-btn sc-prev" aria-label="Previous photo">${icon('arrow-right')}</button>
+        <button class="sc-btn sc-play" aria-label="Pause slideshow"><span class="i-pause"></span></button>
+        <button class="sc-btn sc-next" aria-label="Next photo">${icon('arrow-right')}</button>
+      </div>
+    </div>
+    <div class="sc-bars" aria-hidden="true">${photos.map(() => '<span><i></i></span>').join('')}</div>
+    <div class="sc-thumbs">${photos.map((u, i) => `<button class="sc-thumb${i === 0 ? ' is-on' : ''}" aria-label="Show photo ${i + 1}"><img data-src="${esc(u)}" alt=""></button>`).join('')}</div>
+  </div>`;
+}
+
 async function fillGallery(d) {
   const host = document.querySelector('[data-gallery]');
   if (!host) return;
@@ -104,9 +125,12 @@ async function fillGallery(d) {
   const photos = await discoverGallery(folder, max);
   const target = host.querySelector('.gallery-host');
   if (photos.length) {
-    target.innerHTML = `<div class="gallery">${photos.map((u, i) => `<figure class="fade-up in"><img src="${esc(u)}" alt="${esc(caps[i] || `Photo ${i + 1}`)}" loading="lazy">${has(caps[i]) ? `<figcaption>${esc(caps[i])}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    const grid = `<div class="gallery">${photos.map((u, i) => `<figure class="pop" style="--i:${i % 3}"><img src="${esc(u)}" alt="${esc(caps[i] || `Photo ${i + 1}`)}" loading="lazy" decoding="async">${has(caps[i]) ? `<figcaption>${esc(caps[i])}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    target.innerHTML = (photos.length >= 3 ? showcaseHtml(photos, caps) : '') + grid;
     host.hidden = false;
-    lightbox([...target.querySelectorAll('figure')]);
+    const figs = [...target.querySelectorAll('.gallery figure')];
+    lightbox(figs);
+    showcase(target.querySelector('.showcase'), figs);
   } else if (params.has('photos')) {
     const slots = ['cover', '1', '2', '3', '4', '5'];
     target.innerHTML = `<p class="note">${icon('camera')}Photo upload guide (only you see this, because the address ends with <code>&amp;photos</code>). Upload JPG files with exactly these names:</p>
