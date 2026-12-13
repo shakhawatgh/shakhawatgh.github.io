@@ -151,8 +151,8 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09) translate(-1%, -.6%); } }
 .hero-media .art { position: absolute; inset: 0; }
 .bg-show { overflow: hidden; }
-.bg-slide { position: absolute; inset: 0; overflow: hidden; contain: paint; transform: translate3d(100%, 0, 0); transition: transform 1.4s cubic-bezier(.65, 0, .25, 1); will-change: transform; }
-.bg-slide.is-on { transform: none; }
+.bg-slide { position: absolute; inset: 0; overflow: hidden; contain: paint; opacity: 0; transition: opacity 2.6s cubic-bezier(.45, 0, .55, 1); will-change: opacity; }
+.bg-slide.is-on { opacity: 1; }
 .hero::before { /* green tint + fade into page */
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:

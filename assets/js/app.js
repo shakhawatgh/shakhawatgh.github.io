@@ -1,9 +1,9 @@
 // Entry point: loads content.yml, renders the current page, header state and footer.
 // You should not need to edit this file. Edit content.yml instead.
-import { load } from './vendor/js-yaml.mjs?v=20261213d';
-import { esc, has, list, icon, ext, hydrateMedia } from './lib.js?v=20261213d';
-import { reveal, chrome, pageTransitions, cursorBadge, heroSlides } from './fx.js?v=20261213d';
-import * as pages from './pages.js?v=20261213d';
+import { load } from './vendor/js-yaml.mjs?v=20261213e';
+import { esc, has, list, icon, ext, hydrateMedia } from './lib.js?v=20261213e';
+import { reveal, chrome, pageTransitions, cursorBadge, heroSlides } from './fx.js?v=20261213e';
+import * as pages from './pages.js?v=20261213e';
 
 const PAGE = document.body.dataset.page || 'home';
 

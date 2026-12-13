@@ -1,5 +1,5 @@
 // Motion & interaction: reveals, counters, fireflies, parallax, lightbox, map, filters…
-import { esc, has, list, icon } from './lib.js?v=20261213d';
+import { esc, has, list, icon } from './lib.js?v=20261213e';
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -275,27 +275,29 @@ export function showcase(root) {
 export function heroSlides(root) {
   if (!root) return;
   const slides = [...root.querySelectorAll('.bg-slide')];
-  const n = slides.length, HOLD = 5000;
+  const n = slides.length, HOLD = 6000, FADE = 2600;
   if (n < 2 || reduced) return;
   let i = 0, timer = null;
   const load = (k) => { const im = slides[(k + n) % n].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
-  const place = (el, x, animate) => {
-    el.style.transition = animate ? '' : 'none';
-    el.style.transform = `translate3d(${x}%,0,0)`;
-    if (!animate) void el.offsetWidth;
-  };
-  slides.forEach((s, k) => place(s, k === 0 ? 0 : 100, false));
   load(1);
+  // Crossfade: the next photo fades in on top while the current one stays fully visible underneath,
+  // so the picture dissolves from one to the other with no dark gap and no sliding edge.
   const next = () => {
     const k = (i + 1) % n, out = slides[i], inn = slides[k];
-    load(k); load(k + 1);
-    place(inn, 100, false);
-    place(inn, 0, true);
-    place(out, -100, true);
-    out.classList.remove('is-on'); inn.classList.add('is-on');
+    load(k + 1);
+    slides.forEach((s) => { if (s !== out && s !== inn) s.style.zIndex = ''; });
+    out.style.zIndex = '1';
+    inn.style.zIndex = '2';
+    inn.classList.add('is-on');
+    setTimeout(() => {
+      out.style.transition = 'none';
+      out.classList.remove('is-on');
+      void out.offsetWidth;
+      out.style.transition = '';
+    }, FADE + 150);
     i = k; tick();
   };
-  // Wait for the next photo to finish loading so it never slides in blank.
+  // Wait for the next photo to finish loading so it never fades in blank.
   const tick = () => { timer = setTimeout(() => { const im = slides[(i + 1) % n].querySelector('img'); if (im.complete && im.naturalWidth) next(); else im.addEventListener('load', next, { once: true }); }, HOLD); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); timer = null; } else if (!timer) tick(); });
   tick();

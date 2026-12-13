@@ -2,8 +2,8 @@
 import {
   esc, has, list, fmt, icon, arrow, linkify, ext, splitWords, params,
   art, catColor, catIcon, projectFolder, roleFolder, discoverGallery, hydrateMedia,
-} from './lib.js?v=20261213d';
-import { reveal, scrollWords, fireflies, lightbox, filters, buildMap, toast, showcase } from './fx.js?v=20261213d';
+} from './lib.js?v=20261213e';
+import { reveal, scrollWords, fireflies, lightbox, filters, buildMap, toast, showcase } from './fx.js?v=20261213e';
 
 /* ================================================================ data helpers */
 const byId = (arr, id) => list(arr).find((x) => x.id === id);
