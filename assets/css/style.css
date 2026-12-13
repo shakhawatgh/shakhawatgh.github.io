@@ -142,6 +142,7 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 
 /* ---------------------------------------------------------------- hero (all pages) */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(72vh, 640px); padding: calc(var(--header-h) + 60px) 0 clamp(48px, 7vw, 84px); }
+.hero.home .home-copy { text-shadow: 0 1px 14px rgba(0, 0, 0, .4); }
 .hero.home { min-height: 100svh; align-items: center; padding-bottom: clamp(90px, 12vh, 140px); }
 .hero.detail { min-height: min(78vh, 700px); }
 .hero-media { position: absolute; inset: -6% 0 0 0; z-index: -3; will-change: transform; }
@@ -152,11 +153,6 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 .bg-show { overflow: hidden; }
 .bg-slide { position: absolute; inset: 0; transform: translate3d(100%, 0, 0); transition: transform 1.4s cubic-bezier(.65, 0, .25, 1); will-change: transform; }
 .bg-slide.is-on { transform: none; }
-/* own photos: no slow zoom, and photos whose shape differs a lot from the banner are shown whole */
-.bg-show { inset: -3% 0 0 0; background: var(--bg); }
-.hero:has(.bg-show) { min-height: min(86vh, 820px); }
-.bg-show img { animation: none; transform: none; }
-.bg-show img.whole { object-fit: contain; }
 .hero::before { /* green tint + fade into page */
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
