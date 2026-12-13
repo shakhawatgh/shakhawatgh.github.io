@@ -362,7 +362,17 @@ projects:
       - "Ten-year integrated forest management plan (2026–2035) completed."
       - "Plan shared with the Bangladesh Forest Department for implementation."
     methods: ["Forest management planning", "Sal forest ecology"]
-    captions: []
+    captions:
+      - "Sunlight through the canopy of the Sal forest"
+      - "Looking up into the tall trees and canopy"
+      - "Laying out a sample plot with a measuring tape"
+      - "The forest canopy seen from above"
+      - "Recording field data in a Sal stand"
+      - "Walking the forest with the team under tall Sal trees"
+      - "Group discussion around a draft ecotourism development plan map for Madhupur National Park"
+      - "Community meeting with local community members"
+      - "Measuring tree girth with a tape"
+      - "Pineapple cultivation among trees in the forest area"
 
   - id: greenspace-lst
     title: "Spatially Varying Effects of Greenspace Amount and Fragmentation on Land Surface Temperature in a South Asian Megacity"
