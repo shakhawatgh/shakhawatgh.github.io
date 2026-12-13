@@ -165,8 +165,8 @@ export function home(d) {
     <canvas class="fireflies" aria-hidden="true"></canvas>
     <div class="wrap home-grid">
       <div class="home-copy">
-        ${has(p.position) ? `<span class="pill home-pos fade-up"><span class="dot"></span><span>${esc(p.position)}${has(p.organization) ? `, ${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></span>` : ''}
-        <h1 class="split" style="margin-top:26px">${splitWords(p.name)}</h1>
+        <h1 class="split">${splitWords(p.name)}</h1>
+        ${has(p.position) ? `<p class="home-pos fade-up" style="--d:.3s"><span class="dot"></span><span><b>${esc(p.position)}</b>${has(p.organization) ? `<br>${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></p>` : ''}
         ${list(p.headings).length ? `<p class="home-focus home-tags fade-up" style="--d:.45s">${list(p.headings).map((h) => esc(h)).join(' <i aria-hidden="true">•</i> ')}</p>` : ''}
         <div class="home-actions fade-up" style="--d:.7s">
           <a class="btn btn-solid" href="research.html">Explore my research ${arrow()}</a>
@@ -176,7 +176,6 @@ export function home(d) {
       </div>
       <div class="home-side">
         ${has(p.photo) ? `<div class="portrait fade-up" style="--d:.3s"><div class="portrait-img"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}"></div></div>` : ''}
-        ${hl.length ? `<div class="home-highlights fade-up" style="--d:.5s">${showcaseHtml(hl.map((h) => h.src), hl.map((h) => h.caption), { mini: true, label: 'Highlights of my work' })}</div>` : ''}
       </div>
     </div>
     <div class="now"><div class="wrap">
@@ -191,8 +190,8 @@ export function home(d) {
       <span class="kicker fade-up">About</span>
       <div class="statement-wrap" style="margin-top:28px">
         <p class="statement">${words}</p>
-        <div class="statement-aside fade-up">
-          <p>Fieldwork in hill forests, Sal forests, mangroves and cities.</p>
+        <div class="statement-aside${hl.length ? ' has-show' : ''} fade-up">
+          ${hl.length ? `<div class="home-highlights">${showcaseHtml(hl.map((h) => h.src), hl.map((h) => h.caption), { mini: true, label: 'Highlights of my work' })}</div>` : '<p>Fieldwork in hill forests, Sal forests, mangroves and cities.</p>'}
           <a class="more" href="about.html">More about me <span class="line"></span></a>
         </div>
       </div>
@@ -246,10 +245,25 @@ export function home(d) {
     html,
     after() {
       fireflies(document.querySelector('.fireflies'));
+      fitLine(document.querySelector('.home-tags'));
       scrollWords(document.querySelector('.statement'));
       showcase(document.querySelector('.home-highlights .showcase'));
     },
   };
+}
+
+// Shrink the headings line on computers until the whole line fits, so no heading is ever cut or hidden.
+function fitLine(el) {
+  if (!el) return;
+  const fit = () => {
+    el.style.fontSize = '';
+    if (!matchMedia('(min-width: 1200px)').matches) return;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && size > 11) { size -= 0.5; el.style.fontSize = `${size}px`; }
+  };
+  fit();
+  if (document.fonts?.ready) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
 }
 
 function cta(d) {

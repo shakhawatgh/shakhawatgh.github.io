@@ -89,15 +89,13 @@ highlight_photos:
   - { src: "assets/img/highlights/7.jpg", caption: "Presenting the nature-based slope stabilization guideline at the validation workshop, Cox's Bazar" }
   - { src: "assets/img/highlights/8.jpg", caption: "Planting a seedling on a hill slope" }
 
-# Background photos (my own) that slide one by one behind the top of each main page (in assets/img/backgrounds/).
+# Background photos that slide one by one behind the top of each main page (in assets/img/backgrounds/).
+# Hill forest (Bandarban), mangrove (Sundarbans), Sal forest (Gazipur) and a Landsat 9 view of the coast. All free to use with no credit needed.
 backgrounds:
-  - "assets/img/backgrounds/1.jpg"
-  - "assets/img/backgrounds/2.jpg"
-  - "assets/img/backgrounds/3.jpg"
-  - "assets/img/backgrounds/4.jpg"
-  - "assets/img/backgrounds/5.jpg"
-  - "assets/img/backgrounds/6.jpg"
-  - "assets/img/backgrounds/7.jpg"
+  - "assets/img/backgrounds/hill-forest.jpg"
+  - "assets/img/backgrounds/mangrove-forest.jpg"
+  - "assets/img/backgrounds/sal-forest.jpg"
+  - "assets/img/backgrounds/remote-sensing.jpg"
 
 pages:
   home:       { }
