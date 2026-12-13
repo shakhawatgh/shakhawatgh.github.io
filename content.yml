@@ -14,7 +14,7 @@
 
 site:
   title: "Shakhawat Hossain"
-  description: "Forest ecologist from Bangladesh working on biodiversity conservation, natural resource management, nature-based restoration and forest carbon."
+  description: "Shakhawat Hossain, Research Consultant at the Center for Environmental and Geographic Information Services (CEGIS), Bangladesh. Forest ecology, biodiversity conservation, ecosystem restoration, carbon assessment, remote sensing and GIS."
   last_updated: "December 2026"
 
 settings:
@@ -26,14 +26,18 @@ settings:
 # ---------------------------------------------------------------------
 profile:
   name: "Shakhawat Hossain"
-  role: "Forest Ecologist"
-  focus: "Biodiversity · Natural Resource Management · Restoration"
+  role: ""
+  # Field headings shown under the name on the home page.
+  headings: ["Forest Ecology", "Biodiversity Conservation", "Ecosystem Restoration", "Carbon Assessment", "Remote Sensing and GIS", "Climate Change and Policy"]
+  focus: ""
   position: "Research Consultant"
   unit: "Ecology, Forestry & Biodiversity Division"
   organization: "Center for Environmental and Geographic Information Services"
   organization_short: "CEGIS"
   organization_url: "https://www.cegisbd.com/"
   location: "Dhaka, Bangladesh"
+  phone: "+8801810454135"
+  address: "Agargaon, Sher-E-Bangla Nagar, Dhaka"
   photo: "assets/img/profile-photo.jpg"
   # Short summary shown on the home page (2 to 3 sentences). Words between ** ** are highlighted.
   summary: >-
@@ -44,11 +48,11 @@ profile:
     across Bangladesh.
   # Longer biography for the About page. Separate paragraphs with a blank line.
   bio: |-
-    I am a forestry graduate of the Institute of Forestry and Environmental Sciences, University of Chittagong, and currently a Research Consultant in the Ecology, Forestry & Biodiversity Division of CEGIS, Dhaka.
+    I am a forestry graduate of the Institute of Forestry and Environmental Sciences, University of Chittagong, and currently a Research Consultant in the Ecology, Forestry & Biodiversity Division of the Center for Environmental and Geographic Information Services (CEGIS), Dhaka.
 
-    My interests are rooted in forest ecology and biodiversity conservation. I want to understand how species-rich forests are assembled and how they respond to people, land-use change and a changing climate. Over the past four years I have worked across Bangladesh's hill forests, plain-land Sal forests, coastal mangroves and cities: inventorying vegetation, measuring soil and biomass carbon, assessing ecosystem services, and working with forest-dependent communities.
+    I work on forest ecology and biodiversity conservation. Over the past four years I have done fieldwork in Bangladesh's hill forests, Sal forests, coastal mangroves and cities, including vegetation inventories, soil and biomass carbon measurement, ecosystem service assessment and surveys with forest-dependent communities.
 
-    I am especially motivated by restoration. I co-lead work on nature-based slope stabilization and ecological restoration in Cox's Bazar, and I have contributed to mangrove restoration feasibility studies and to a ten-year management plan for the Madhupur Sal Forest. I aim to pursue graduate research that links ecological evidence with conservation practice and climate finance.
+    At CEGIS I co-lead a guideline project on nature-based slope stabilization and ecological restoration in Cox's Bazar, and an environmental impact and damage assessment of the Rohingya influx areas. Earlier I contributed to a mangrove restoration pre-feasibility study and to a ten-year management plan for the Madhupur Sal Forest. I plan to pursue graduate research that connects field evidence with conservation and restoration practice.
   # Profile links. Leave url "" to hide one.
   links:
     - { label: "Email",          icon: "mail",           url: "mailto:shakhawat49cu@gmail.com" }
@@ -97,10 +101,10 @@ backgrounds:
 
 pages:
   home:       { }
-  about:      { title: "About",      lead: "Forest ecologist, restoration practitioner and lifelong learner." }
-  research:   { title: "Research",   lead: "Understanding forest ecosystems to conserve biodiversity and manage natural resources wisely." }
+  about:      { title: "About",      lead: "" }
+  research:   { title: "Research",   lead: "Research themes, outputs and methods." }
   projects:   { title: "Projects",   lead: "Restoration, biodiversity, carbon and forest management work across Bangladesh." }
-  experience: { title: "Experience", lead: "Research and field roles from hill forests and mangroves to city streets." }
+  experience: { title: "Experience", lead: "Research and field roles across Bangladesh." }
   education:  { title: "Education",  lead: "Training in forestry, ecology and environmental science." }
   contact:    { title: "Contact",    lead: "Open to research collaborations, graduate research opportunities and consultancy."  }
 
@@ -122,7 +126,7 @@ research:
     - id: biodiversity
       title: "Biodiversity Conservation"
       icon: "bird"
-      text: "Floristic diversity, invasive alien species, wildlife–people interactions and protected-area management."
+      text: "Floristic diversity, invasive alien species, wildlife-people interactions and protected-area management."
     - id: nrm
       title: "Natural Resource Management"
       icon: "landmark"
@@ -130,17 +134,17 @@ research:
     - id: carbon
       title: "Forest Carbon & Climate Finance"
       icon: "hand-coins"
-      text: "Biomass, litter and soil carbon assessment that can underpin carbon finance and restoration funding."
+      text: "Biomass, litter and soil carbon assessment."
     - id: nbs
       title: "Nature-based Solutions & Restoration"
       icon: "sprout"
-      text: "Mangrove, hill-slope and forest landscape restoration for people, biodiversity and climate."
+      text: "Mangrove, hill-slope and forest landscape restoration."
     - id: climate
       title: "Climate Change Adaptation"
       icon: "thermometer-sun"
       text: "Ecosystem-based adaptation and the cooling role of urban green spaces."
     - id: soil
-      title: "Plant–Soil Interactions"
+      title: "Plant-Soil Interactions"
       icon: "shovel"
       text: "Litter dynamics, soil carbon and microbial activity beneath forest stands."
     - id: spatial
@@ -151,7 +155,7 @@ research:
   # Reports, plans and datasets you produced or contributed to.
   outputs:
     - { type: "Guideline",       title: "Guidelines for nature-based slope stabilization and ecological restoration in the Rohingya camps and host areas, Cox's Bazar", role: "Co-Project Leader", year: "In preparation", project: "rohingya-nbs" }
-    - { type: "Management plan", title: "Integrated Forest Management Plan 2026–2035, Madhupur Sal Forest", role: "Team leader, Natural Forest Management Circle · shared with the Bangladesh Forest Department", year: "2026", project: "madhupur-ifmp" }
+    - { type: "Management plan", title: "Integrated Forest Management Plan 2026-2035, Madhupur Sal Forest", role: "Team leader, Natural Forest Management Circle · shared with the Bangladesh Forest Department", year: "2026", project: "madhupur-ifmp" }
     - { type: "Technical report", title: "Flora diversity monitoring and carbon assessment of the Korean Export Processing Zone", role: "Contributor", year: "2026", project: "kepz-carbon" }
     - { type: "Dataset & study",  title: "Regional dataset of nature-based solution elements for mangrove restoration pre-feasibility, southeastern coast", role: "Contributor", year: "2024", project: "mangrove-nbs" }
 
@@ -214,9 +218,9 @@ projects:
     title: "Developing Guidelines on Nature-based Slope Stabilization and Ecological Restoration in the Rohingya Camps and Surrounding Host Areas, Cox's Bazar"
     short_title: "Nature-based slope stabilization & ecological restoration, Cox's Bazar"
     role: "Co-Project Leader"
-    period: "Sep 2026 – ongoing"
+    period: "Sep 2026 - ongoing"
     status: "Ongoing"
-    location: "Rohingya camps & host communities, Ukhia–Teknaf, Cox's Bazar"
+    location: "Rohingya camps & host communities, Ukhia-Teknaf, Cox's Bazar"
     site: rohingya
     category: "Restoration & NbS"
     themes: [nbs, ecology, biodiversity, nrm, climate]
@@ -226,7 +230,7 @@ projects:
       - { role: "Implemented by", name: "Center for Environmental and Geographic Information Services (CEGIS)" }
     summary: "An updated, evidence-based guideline for using nature-based measures to stabilize hill slopes and bring back ecological function in and around the Rohingya camps."
     problem: |
-      The hills of Ukhia and Teknaf are highly prone to erosion and landslides. Since the Rohingya influx in 2017–18, large areas of reserved and protected forest have been cleared and degraded for settlement, leaving slopes bare and unstable.
+      The hills of Ukhia and Teknaf are highly prone to erosion and landslides. Since the Rohingya influx in 2017-18, large areas of reserved and protected forest have been cleared and degraded for settlement, leaving slopes bare and unstable.
 
       With heavier rains under a changing climate, landslides in and around the camps cause deaths and property losses almost every monsoon, including this year.
     solution: |
@@ -263,9 +267,9 @@ projects:
     title: "Environmental Impact and Damage Assessment, Ecological Restoration Options and Feasibility Assessment of the Rohingya Influx Areas and Surrounding Ecologically Sensitive Areas"
     short_title: "Environmental impact & damage assessment and restoration options, Rohingya influx areas"
     role: "Co-Leader"
-    period: "Sep 2026 – ongoing"
+    period: "Sep 2026 - ongoing"
     status: "Ongoing"
-    location: "Ukhia–Teknaf and surrounding host areas, Cox's Bazar; Bhasan Char, Noakhali"
+    location: "Ukhia-Teknaf and surrounding host areas, Cox's Bazar; Bhasan Char, Noakhali"
     site: rohingya
     category: "Restoration & NbS"
     themes: [ecology, biodiversity, nrm, nbs]
@@ -276,7 +280,7 @@ projects:
       - { role: "Implemented by", name: "Center for Environmental and Geographic Information Services (CEGIS)" }
     summary: "Assessing the environmental impact and damage around the Rohingya camps and in nearby protected and ecologically critical areas, and testing which restoration options are feasible."
     problem: |
-      Since the mass influx of Rohingya people in 2017–18, the ecological condition of Ukhia, Teknaf, Bhasan Char and the surrounding host areas has been badly degraded.
+      Since the mass influx of Rohingya people in 2017-18, the ecological condition of Ukhia, Teknaf, Bhasan Char and the surrounding host areas has been badly degraded.
 
       The damage reaches beyond the camps into some of the country's most sensitive places: the ecologically critical areas of St. Martin's Island, the Teknaf Peninsula and Sonadia Island, and the protected areas of Himchari National Park, Inani National Park and Teknaf Wildlife Sanctuary.
     scope:
@@ -309,7 +313,7 @@ projects:
     title: "Flora Diversity Monitoring and Carbon Assessment of the Korean Export Processing Zone"
     short_title: "Flora diversity & carbon assessment, KEPZ"
     role: "Research Assistant"
-    period: "Feb – Jun 2026"
+    period: "Feb - Jun 2026"
     status: "Completed"
     location: "Anwara, Chattogram"
     site: kepz
@@ -354,10 +358,10 @@ projects:
       - "Working session on the data and reports"
 
   - id: madhupur-ifmp
-    title: "Integrated Forest Management Plan (2026–2035) for the Madhupur Sal Forest"
+    title: "Integrated Forest Management Plan (2026-2035) for the Madhupur Sal Forest"
     short_title: "Integrated management plan, Madhupur Sal Forest"
     role: "Team Leader, Natural Forest Management Circle"
-    period: "Nov 2025 – Feb 2026"
+    period: "Nov 2025 - Feb 2026"
     status: "Completed"
     location: "Madhupur, Tangail"
     site: madhupur
@@ -375,12 +379,12 @@ projects:
     scope:
       - "Assessment of the current condition of the natural Sal forest"
       - "Restoration, plantation and protection prescriptions for the natural forest management circle"
-      - "A phased ten-year implementation and monitoring framework (2026–2035)"
+      - "A phased ten-year implementation and monitoring framework (2026-2035)"
     contributions:
       - "Led the Natural Forest Management Circle team that prepared the plan."
       - "Set out the restoration, plantation and protection prescriptions, with phased implementation and monitoring."
     results:
-      - "Ten-year integrated forest management plan (2026–2035) completed."
+      - "Ten-year integrated forest management plan (2026-2035) completed."
       - "Plan shared with the Bangladesh Forest Department for implementation."
     methods: ["Forest management planning", "Sal forest ecology"]
     captions:
@@ -399,7 +403,7 @@ projects:
     title: "Spatially Varying Effects of Greenspace Amount and Fragmentation on Land Surface Temperature in a South Asian Megacity"
     short_title: "Greenspace and urban heat, Dhaka"
     role: "Research Assistant (B.Sc. dissertation)"
-    period: "Jun – Nov 2025"
+    period: "Jun - Nov 2025"
     status: "Completed"
     location: "Dhaka district, all upazilas"
     site: dhaka
@@ -433,7 +437,7 @@ projects:
     title: "Mangrove Restoration Pre-feasibility Assessment along the Southeastern Coast of Bangladesh"
     short_title: "Mangrove restoration pre-feasibility, southeastern coast"
     role: "Nature-based Solutions Facilitator"
-    period: "Mar – Aug 2024"
+    period: "Mar - Aug 2024"
     status: "Completed"
     location: "Southeastern coast, Cox's Bazar"
     site: coast
@@ -479,7 +483,7 @@ projects:
     title: "Urban Tree Inventory of Chittagong City Corporation"
     short_title: "Urban tree inventory, Chattogram"
     role: "Research Assistant"
-    period: "May – Sep 2023"
+    period: "May - Sep 2023"
     status: "Completed"
     location: "Chattogram city"
     site: chattogram
@@ -515,12 +519,12 @@ projects:
       - "Measuring tree height with a rangefinder, diameter tape in hand"
 
   - id: sitakunda-es
-    title: "Ecosystem Service Valuation of the Ramgarh–Sitakunda Reserved Forests"
-    short_title: "Ecosystem service valuation, Ramgarh–Sitakunda"
+    title: "Ecosystem Service Valuation of the Ramgarh-Sitakunda Reserved Forests"
+    short_title: "Ecosystem service valuation, Ramgarh-Sitakunda"
     role: "Field Enumerator"
     period: "Nov 2023"
     status: "Completed"
-    location: "Ramgarh–Sitakunda Reserved Forests"
+    location: "Ramgarh-Sitakunda Reserved Forests"
     site: sitakunda
     category: "Ecosystem Services"
     themes: [nrm, ecology]
@@ -528,7 +532,7 @@ projects:
       - { role: "With", name: "The Energy and Resources Institute (TERI)" }
     summary: "Field data collection for valuing the ecosystem services of a hill-forest reserve."
     problem: |
-      The Ramgarh–Sitakunda Reserved Forests are among the last hill forests near Chattogram. They supply timber, fuelwood and food, hold soil on steep slopes, feed streams and store carbon, yet these services rarely appear in planning decisions, and the forest keeps losing ground to encroachment and over-extraction.
+      The Ramgarh-Sitakunda Reserved Forests are among the last hill forests near Chattogram. They supply timber, fuelwood and food, hold soil on steep slopes, feed streams and store carbon, yet these services rarely appear in planning decisions, and the forest keeps losing ground to encroachment and over-extraction.
     solution: |
       Putting a value on what the forest provides gives managers and policymakers a clearer case for protecting it. TERI's study gathered field and stakeholder data to estimate the value of the forest's main ecosystem services.
     scope:
@@ -591,8 +595,8 @@ projects:
       - "Standing in a betel nut palm grove"
 
   - id: hec-survey
-    title: "Human–Elephant Conflict Survey in the Forests of Cox's Bazar"
-    short_title: "Human–elephant conflict survey, Cox's Bazar"
+    title: "Human-Elephant Conflict Survey in the Forests of Cox's Bazar"
+    short_title: "Human-elephant conflict survey, Cox's Bazar"
     role: "Field Enumerator"
     period: "Dec 2022"
     status: "Completed"
@@ -602,13 +606,13 @@ projects:
     themes: [biodiversity, nrm]
     partners:
       - { role: "With", name: "International Union for Conservation of Nature (IUCN)" }
-    summary: "Documenting human–elephant conflict in communities bordering forest habitat of the Asian elephant."
+    summary: "Documenting human-elephant conflict in communities bordering forest habitat of the Asian elephant."
     problem: |
       Cox's Bazar's forests are one of the last homes of the Asian elephant, which is critically endangered in Bangladesh. Settlements, farms and the Rohingya camps have cut through their habitat and movement routes, so elephants now often damage crops and homes, and people and elephants are hurt or killed.
     solution: |
       IUCN's survey documented where and how conflict happens and how elephants move through the forest buffer, to guide measures that keep both people and elephants safe.
     scope:
-      - "Household surveys on human–elephant conflict"
+      - "Household surveys on human-elephant conflict"
       - "Tracking elephant movement across forest buffer areas"
       - "Data screening and entry"
     contributions:
@@ -628,10 +632,10 @@ projects:
       - "A herd of wild elephants moving through the forest"
 
   - id: miyawaki
-    title: "Teijin–IFESCU Miyawaki Forest, University of Chittagong"
+    title: "Teijin-IFESCU Miyawaki Forest, University of Chittagong"
     short_title: "Miyawaki forest, University of Chittagong"
     role: "Volunteer"
-    period: "2023 – 2025"
+    period: "2023 - 2025"
     status: "Completed"
     location: "University of Chittagong campus"
     site: chattogram
@@ -673,7 +677,7 @@ projects:
     title: "EcoRevive CU: Removing Invasive Alien Plants for Native Vegetation Recovery"
     short_title: "EcoRevive CU: invasive plant removal"
     role: "Team Leader, GreenWave"
-    period: "Mar – Sep 2025"
+    period: "Mar - Sep 2025"
     status: "Completed"
     location: "University of Chittagong campus"
     site: chattogram
@@ -709,7 +713,7 @@ projects:
     title: "Sustainable Waste Management and Save Water Campaign, Chattogram City"
     short_title: "YPSA save water campaign, Chattogram"
     role: "Team Leader"
-    period: "Apr 2023 – Oct 2024"
+    period: "Apr 2023 - Oct 2024"
     status: "Completed"
     location: "Chittagong City Corporation"
     site: chattogram
@@ -762,7 +766,7 @@ experience:
     start: "Sep 2026"
     end: "Present"
     site: dhaka
-    summary: "Designing and leading ecological and environmental research for national policy."
+    summary: "Ecology, Forestry & Biodiversity Division"
     responsibilities:
       - "Design and implement ecological and environmental research in the Ecology, Forestry & Biodiversity Division."
       - "Train and facilitate research teams in field data collection across diverse study areas."
@@ -842,7 +846,7 @@ experience:
     role: "Field Enumerator"
     org: "The Energy and Resources Institute (TERI)"
     org_short: "TERI"
-    location: "Ramgarh–Sitakunda"
+    location: "Ramgarh-Sitakunda"
     start: "Nov 2023"
     end: "Nov 2023"
     site: sitakunda
@@ -892,7 +896,7 @@ experience:
     start: "Dec 2022"
     end: "Dec 2022"
     site: coxsbazar
-    summary: "Human–elephant conflict surveys and elephant movement tracking."
+    summary: "Human-elephant conflict surveys and elephant movement tracking."
     responsibilities:
       - "Collected household conflict data and elephant movement data in the field."
       - "Planned survey coverage in buffer villages, coordinated with communities and screened the data."
@@ -903,7 +907,7 @@ experience:
 field_sites:
   - { id: dhaka,      name: "Dhaka",                         lat: 23.78, lon: 90.38, kind: base,  label: "CEGIS · current base" }
   - { id: madhupur,   name: "Madhupur Sal Forest",           lat: 24.62, lon: 90.06, kind: field, label: "Forest management planning" }
-  - { id: sitakunda,  name: "Ramgarh–Sitakunda",             lat: 22.68, lon: 91.66, kind: field, label: "Ecosystem-service valuation" }
+  - { id: sitakunda,  name: "Ramgarh-Sitakunda",             lat: 22.68, lon: 91.66, kind: field, label: "Ecosystem-service valuation" }
   - { id: chattogram, name: "Chattogram",                    lat: 22.40, lon: 91.82, kind: field, label: "Urban forests, BFRI & campus restoration" }
   - { id: kepz,       name: "KEPZ, Anwara",                  lat: 22.22, lon: 91.86, kind: field, label: "Flora diversity & carbon assessment" }
   - { id: coast,      name: "Southeastern coast",            lat: 21.78, lon: 91.93, kind: field, label: "Mangrove restoration" }
@@ -917,8 +921,10 @@ education:
   - degree: "B.Sc. (Honours) in Forestry"
     institution: "Institute of Forestry and Environmental Sciences, University of Chittagong"
     url: "https://cu.ac.bd/"
-    period: "2020 – 2023"
-    details: ["CGPA 3.92 out of 4.00", "Dissertation graded A+", "University Grants Commission Merit Scholarship"]
+    period: "2020 - 2023"
+    # Result shown as a highlighted badge.
+    result: { value: "3.92", scale: "4.00", label: "CGPA" }
+    details: ["Dissertation graded A+", "University Grants Commission Merit Scholarship"]
     dissertation: "Spatially varying effects of greenspace amount and fragmentation on land surface temperature"
     coursework: ["Forest Ecology", "Silviculture", "Dendrology", "Forest Tree Physiology", "Forest Mensuration & Inventory", "Biodiversity Conservation", "Protected Area Management", "Watershed Management", "Geology & Soil Science", "Urban & Landscape Forestry", "Land Use Planning", "Forest Economics", "Remote Sensing", "Research Methodology & Statistics"]
 
@@ -946,13 +952,13 @@ awards:
 #  LEADERSHIP & OUTREACH (About page)
 # ---------------------------------------------------------------------
 leadership:
-  - { title: "Assistant General Secretary",                   org: "Masterda Surja Sen Hall Students' Union, University of Chittagong", period: "2025 – present", icon: "users",     text: "Elected with the highest number of student votes." }
-  - { title: "Team Leader, Natural Forest Management Circle", org: "Integrated Forest Management Plan, Madhupur Sal Forest",             period: "2025 – 2026",    icon: "trees",     text: "Led the team that drafted the natural forest management plan and shared it with the Forest Department." }
+  - { title: "Assistant General Secretary",                   org: "Masterda Surja Sen Hall Students' Union, University of Chittagong", period: "2025 - present", icon: "users",     text: "Elected with the highest number of student votes." }
+  - { title: "Team Leader, Natural Forest Management Circle", org: "Integrated Forest Management Plan, Madhupur Sal Forest",             period: "2025 - 2026",    icon: "trees",     text: "Led the team that drafted the natural forest management plan and shared it with the Forest Department." }
   - { title: "Team Leader, GreenWave",                        org: "EcoRevive CU, University of Chittagong",                               period: "2025",           icon: "sprout",    text: "Led the team removing invasive plants so native vegetation could recover on campus." }
-  - { title: "Volunteer",                                     org: "Teijin–IFESCU Miyawaki Forest Project",                                period: "2023 – 2025",    icon: "leaf",      text: "Helped design, establish and manage the campus Miyawaki forest." }
-  - { title: "Team Leader",                                   org: "YPSA · Building Agency for Youth in Climate Action",                   period: "2023 – 2024",    icon: "droplets",  text: "Led a save water campaign in Chittagong City that cut about 6,471 litres of daily water wastage." }
-  - { title: "Volunteer, Youth for Policy",                   org: "Institute of Informatics and Development (IID)",                       period: "2023 – 2024",    icon: "landmark",  text: "Organised the \"Youth Inclusion in Democracy\" campaign, powered by Youth for Policy, on the University of Chittagong campus." }
-  - { title: "Founder, Enlightened Window",                   org: "Shahrasti, Chandpur",                                                  period: "2020 – 2021",    icon: "lightbulb", text: "Free technical education for rural students during COVID-19, recognised with the Youth for the Society Award." }
+  - { title: "Volunteer",                                     org: "Teijin-IFESCU Miyawaki Forest Project",                                period: "2023 - 2025",    icon: "leaf",      text: "Helped design, establish and manage the campus Miyawaki forest." }
+  - { title: "Team Leader",                                   org: "YPSA · Building Agency for Youth in Climate Action",                   period: "2023 - 2024",    icon: "droplets",  text: "Led a save water campaign in Chittagong City that cut about 6,471 litres of daily water wastage." }
+  - { title: "Volunteer, Youth for Policy",                   org: "Institute of Informatics and Development (IID)",                       period: "2023 - 2024",    icon: "landmark",  text: "Organised the \"Youth Inclusion in Democracy\" campaign, powered by Youth for Policy, on the University of Chittagong campus." }
+  - { title: "Founder, Enlightened Window",                   org: "Shahrasti, Chandpur",                                                  period: "2020 - 2021",    icon: "lightbulb", text: "Free technical education for rural students during COVID-19, recognised with the Youth for the Society Award." }
 
 languages:
   - { name: "Bengali", level: "Native" }

@@ -80,11 +80,13 @@ export function chrome() {
   const links = document.querySelector('.nav-links');
   const setOpen = (open) => {
     links.classList.toggle('open', open);
+    header?.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
   };
   toggle?.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  links?.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 }
 

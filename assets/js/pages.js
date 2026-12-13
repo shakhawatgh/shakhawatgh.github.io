@@ -22,7 +22,7 @@ const duration = (a, b) => {
   const y = Math.floor(months / 12), m = months % 12;
   return [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo${m > 1 ? 's' : ''}` : ''].filter(Boolean).join(' ');
 };
-const when = (e) => `${esc(e.start)}${has(e.end) && e.end !== e.start ? ` – ${esc(e.end)}` : ''}`;
+const when = (e) => `${esc(e.start)}${has(e.end) && e.end !== e.start ? ` - ${esc(e.end)}` : ''}`;
 const categories = (d) => [...new Set(list(d.projects).map((p) => p.category).filter(Boolean))];
 const rolesForProject = (d, pid) => list(d.experience).filter((e) => list(e.projects).includes(pid));
 const projectHref = (p) => `projects.html?id=${encodeURIComponent(p.id)}`;
@@ -149,7 +149,8 @@ export function home(d) {
   const featured = list(d.projects).filter((x) => x.featured).slice(0, 3);
   const current = list(d.experience)[0];
   const ms = list(d.manuscripts_under_review)[0];
-  const lead = list(d.projects).find((x) => /lead/i.test(x.role) && /ongoing/i.test(x.status || ''));
+  const leads = list(d.projects).filter((x) => /lead/i.test(x.role) && /ongoing/i.test(x.status || ''));
+  const bsc = list(d.education).find((e) => e.result);
   const news = list(d.news);
 
   // summary → words; **key phrases** highlighted
@@ -165,10 +166,10 @@ export function home(d) {
     <canvas class="fireflies" aria-hidden="true"></canvas>
     <div class="wrap home-grid">
       <div>
-        ${has(p.position) ? `<span class="pill fade-up"><span class="dot"></span>${esc(p.position)}${has(p.organization_short) ? ` · ${esc(p.organization_short)}` : ''}</span>` : ''}
+        ${has(p.position) ? `<span class="pill home-pos fade-up"><span class="dot"></span><span>${esc(p.position)}${has(p.organization) ? `, ${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></span>` : ''}
         <h1 class="split" style="margin-top:26px">${splitWords(p.name)}</h1>
-        ${has(p.role) ? `<p class="home-role fade-up" style="--d:.45s">${esc(p.role)}</p>` : ''}
-        ${has(p.focus) ? `<p class="home-focus fade-up" style="--d:.55s">${esc(p.focus)}</p>` : ''}
+        ${list(p.headings).length ? `<ul class="home-tags fade-up" style="--d:.45s">${list(p.headings).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+        ${bsc && bsc.result ? `<a class="result-badge fade-up" style="--d:.55s" href="education.html"><b>${esc(bsc.result.value)}</b><span class="rb-scale">/ ${esc(bsc.result.scale)}</span><span class="rb-label">${esc(bsc.result.label)} · ${esc(bsc.degree)}</span></a>` : ''}
         <div class="home-actions fade-up" style="--d:.7s">
           <a class="btn btn-solid" href="research.html">Explore my research ${arrow()}</a>
           <a class="btn btn-line" href="contact.html">Get in touch</a>
@@ -181,7 +182,7 @@ export function home(d) {
       </div>
     </div>
     <div class="now"><div class="wrap">
-      <span class="now-pos">${icon('map-pin')}<span>${has(p.unit) ? `${esc(p.unit)}, ` : ''}<b>${esc(p.organization_short || p.organization || '')}</b>${has(p.location) ? ` · ${esc(p.location)}` : ''}</span></span>
+      <span class="now-pos">${icon('map-pin')}<span>${has(p.unit) ? `${esc(p.unit)}, ` : ''}<b>${esc(p.organization_short || p.organization || '')}</b>${has(p.location) ? `, ${esc(p.location)}` : ''}</span></span>
       <span class="scroll-cue">Scroll<span class="bar"></span></span>
     </div></div>
   </section>
@@ -189,11 +190,11 @@ export function home(d) {
   ${has(words) ? `
   <section class="section">
     <div class="wrap">
-      <span class="kicker fade-up">About my work</span>
+      <span class="kicker fade-up">About</span>
       <div class="statement-wrap" style="margin-top:28px">
         <p class="statement">${words}</p>
         <div class="statement-aside fade-up">
-          <p>Fieldwork in hill forests, Sal forests, mangroves and cities, combining ecology, soils and social research.</p>
+          <p>Fieldwork in hill forests, Sal forests, mangroves and cities.</p>
           <a class="more" href="about.html">More about me <span class="line"></span></a>
         </div>
       </div>
@@ -204,14 +205,13 @@ export function home(d) {
   ${themes.length ? `
   <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => `<span>${themes.map((t) => esc(t.title)).join('</span><span>')}</span>`).join('')}</div></div>` : ''}
 
-  ${current || ms || lead ? `
+  ${current || leads.length ? `
   <section class="section">
     <div class="wrap">
-      <div class="head"><div><span class="kicker">Currently</span><h2 class="split">${splitWords('What I am working on')}</h2></div></div>
+      <div class="head"><div><h2 class="split">${splitWords('Current Roles')}</h2></div></div>
       <div class="rows">
-        ${current ? `<a class="row fade-up" href="${roleHref(current)}"><span class="row-n">Role</span><span class="row-t">${esc(current.role)}, ${esc(current.org_short || current.org)}<small>${esc(current.summary || current.unit || '')}</small></span><span class="row-i">${arrow()}</span></a>` : ''}
-        ${lead ? `<a class="row fade-up" href="${projectHref(lead)}"><span class="row-n">${esc(lead.role)}</span><span class="row-t">${esc(lead.short_title || lead.title)}<small>${list(lead.partners).map((x) => `${esc(x.role)} ${esc(x.name)}`).join(' · ')}</small></span><span class="row-i">${arrow()}</span></a>` : ''}
-        ${ms ? `<a class="row fade-up" href="research.html#current"><span class="row-n">Paper</span><span class="row-t">${esc(ms.title)}<small>Manuscript ${esc(String(ms.status || 'under review').toLowerCase())}</small></span><span class="row-i">${arrow()}</span></a>` : ''}
+        ${current ? `<a class="row fade-up" href="${roleHref(current)}"><span class="row-n">Role</span><span class="row-t">${esc(current.role)}, ${esc(current.org || current.org_short)}<small>${esc(current.unit || current.summary || '')}</small></span><span class="row-i">${arrow()}</span></a>` : ''}
+        ${leads.map((x) => `<a class="row fade-up" href="${projectHref(x)}"><span class="row-n">${esc(x.role)}</span><span class="row-t">${esc(x.short_title || x.title)}<small>${list(x.partners).map((y) => `${esc(y.role)} ${esc(y.name)}`).join(' · ')}</small></span><span class="row-i">${arrow()}</span></a>`).join('')}
       </div>
     </div>
   </section>` : ''}
@@ -219,7 +219,7 @@ export function home(d) {
   ${themes.length ? `
   <section class="section alt">
     <div class="wrap">
-      <div class="head"><div><span class="kicker">Research focus</span><h2 class="split">${splitWords('Ecology first, from canopy to soil')}</h2></div>
+      <div class="head"><div><h2 class="split">${splitWords('Research Focus')}</h2></div>
         <a class="more" href="research.html">All research themes <span class="line"></span></a></div>
       <div class="rows">
         ${themes.slice(0, 5).map((t, i) => `<a class="row fade-up" href="research.html#theme-${esc(t.id)}"><span class="row-n">${String(i + 1).padStart(2, '0')}</span><span class="row-t">${esc(t.title)}<small>${esc(t.text)}</small></span><span class="row-i">${icon(t.icon)}</span></a>`).join('')}
@@ -230,7 +230,7 @@ export function home(d) {
   ${featured.length ? `
   <section class="section">
     <div class="wrap">
-      <div class="head"><div><span class="kicker">Selected projects</span><h2 class="split">${splitWords('Work in the field')}</h2></div>
+      <div class="head"><div><h2 class="split">${splitWords('Selected Projects')}</h2></div>
         <a class="more" href="projects.html">All projects <span class="line"></span></a></div>
       <div class="featured">${featured.map((x, i) => projectCard(d, x, { i })).join('')}</div>
     </div>
@@ -273,8 +273,8 @@ export function about(d) {
   const links = list(p.links).filter((l) => has(l.url));
   const lead = list(d.leadership);
   const facts = [
-    ['Current role', [p.position, p.organization_short].filter(Boolean).join(', ')],
-    ['Based in', p.location],
+    ['Current role', [p.position, p.organization].filter(Boolean).join(', ')],
+    ['Based in', p.address || p.location],
     ['Languages', list(d.languages).map((l) => `${l.name} (${l.level})`).join(', ')],
     ['Interests', list(p.hobbies).join(', ')],
   ].filter(([, v]) => has(v));
@@ -297,7 +297,7 @@ export function about(d) {
   ${lead.length ? `
   <section class="section alt">
     <div class="wrap split2">
-      <aside class="side"><span class="kicker">Beyond research</span><h2>Leadership and <em>Extracurricular Activities</em></h2><p>Student leadership, climate action and community education.</p></aside>
+      <aside class="side"><h2>Leadership and <em>Extracurricular Activities</em></h2></aside>
       <div class="lrows icons">
         ${lead.map((l) => `<div class="fade-up"><span class="ic">${icon(l.icon || 'users')}</span><div><h4>${esc(l.title)}</h4><span class="sub">${esc(l.org)}${has(l.text) ? `<br>${fmt(l.text)}` : ''}</span></div><span class="y">${esc(l.period || '')}</span></div>`).join('')}
       </div>
@@ -334,7 +334,7 @@ export function research(d) {
     <div class="wrap">
       ${has(r.statement) ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Statement</span><h2>Research <em>vision</em></h2></aside>
+        <aside class="side"><h2>Research <em>statement</em></h2></aside>
         <p class="statement" style="max-width:34ch"><span class="sw lit">${esc(r.statement)}</span></p>
       </div>` : ''}
 
@@ -476,22 +476,22 @@ function projectDetail(d, id) {
     <div class="wrap">
       ${list(p.scope).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Scope</span><h2>What the project <em>covers</em></h2></aside>
+        <aside class="side"><span class="kicker">Scope</span><h2>Project <em>scope</em></h2></aside>
         <ol class="scope">${list(p.scope).map((s) => `<li class="fade-up">${fmt(s)}</li>`).join('')}</ol>
       </div>` : ''}
       ${toParas(p.problem).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">The challenge</span><h2>What needed <em>solving</em></h2></aside>
+        <aside class="side"><span class="kicker">Problem</span><h2>The <em>problem</em></h2></aside>
         <div class="prose">${toParas(p.problem).map((x) => `<p class="fade-up">${fmt(x)}</p>`).join('')}</div>
       </div>` : ''}
       ${toParas(p.solution).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">The solution</span><h2>What we <em>brought</em></h2></aside>
+        <aside class="side"><span class="kicker">Solution</span><h2>Our <em>approach</em></h2></aside>
         <div class="prose">${toParas(p.solution).map((x) => `<p class="fade-up">${fmt(x)}</p>`).join('')}</div>
       </div>` : ''}
       ${list(p.contributions).length || list(p.methods).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Contribution</span><h2>My <em>role</em></h2><p>${esc(p.role || '')}</p></aside>
+        <aside class="side"><span class="kicker">Role</span><h2>My <em>role</em></h2><p>${esc(p.role || '')}</p></aside>
         <div>
           ${list(p.contributions).length ? `<ul class="leafs">${list(p.contributions).map((c) => `<li class="fade-up">${fmt(c)}</li>`).join('')}</ul>` : ''}
           ${list(p.methods).length ? `<div class="label" style="margin-top:28px">Approach</div><div class="inline-tags fade-up">${list(p.methods).map((m) => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
@@ -500,7 +500,7 @@ function projectDetail(d, id) {
       </div>` : ''}
       ${list(p.results).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Results</span><h2>What came <em>out of it</em></h2></aside>
+        <aside class="side"><span class="kicker">Results</span><h2>Key <em>results</em></h2></aside>
         <ul class="leafs">${list(p.results).map((r) => `<li class="fade-up">${fmt(r)}</li>`).join('')}</ul>
       </div>` : ''}
       ${site || roles.length ? `
@@ -582,7 +582,7 @@ function roleDetail(d, id) {
   const site = byId(d.field_sites, e.site);
   const photo = [`${folder}/cover`, `${folder}/1`, ...projs.flatMap((p) => [`${projectFolder(p.id)}/cover`, `${projectFolder(p.id)}/1`])].join('|');
   const meta = [
-    ['Organisation', e.org], ['Division', e.unit], ['Period', `${e.start}${has(e.end) && e.end !== e.start ? ` – ${e.end}` : ''}`],
+    ['Organisation', e.org], ['Division', e.unit], ['Period', `${e.start}${has(e.end) && e.end !== e.start ? ` - ${e.end}` : ''}`],
     ['Duration', duration(e.start, e.end)], ['Location', e.location], ['Supervisor', e.supervisor],
   ].filter(([, v]) => has(v));
 
@@ -601,12 +601,12 @@ function roleDetail(d, id) {
     <div class="wrap">
       ${list(e.responsibilities).length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Responsibilities</span><h2>What I <em>did</em></h2></aside>
+        <aside class="side"><span class="kicker">Responsibilities</span><h2>Main <em>tasks</em></h2></aside>
         <ol class="scope">${list(e.responsibilities).map((r) => `<li class="fade-up">${fmt(r)}</li>`).join('')}</ol>
       </div>` : ''}
       ${projs.length ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Projects</span><h2>Work in <em>this role</em></h2></aside>
+        <aside class="side"><span class="kicker">Projects</span><h2>Related <em>projects</em></h2></aside>
         <div class="rel">${projs.map((p, k) => projectCard(d, p, { i: k })).join('')}</div>
       </div>` : ''}
       ${site ? `
@@ -641,6 +641,7 @@ export function education(d) {
         <div class="degree">
           <h3 class="split">${splitWords(e.degree)}</h3>
           <p class="inst fade-up">${linkify(e.url, esc(e.institution), 'ulink')}</p>
+          ${e.result ? `<div class="result-card fade-up"><span class="rc-label">${esc(e.result.label)}</span><span class="rc-value"><b>${esc(e.result.value)}</b> / ${esc(e.result.scale)}</span></div>` : ''}
           ${list(e.details).length ? `<div class="tagline fade-up">${list(e.details).map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
           ${has(e.dissertation) ? `<div class="label" style="margin-top:36px">Dissertation</div><p class="lead-text fade-up"><a class="inline" href="research.html#current">${esc(e.dissertation)}</a></p>` : ''}
           ${list(e.coursework).length ? `<div class="label" style="margin-top:36px">Core coursework</div><ul class="course-list fade-up">${list(e.coursework).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
@@ -688,10 +689,12 @@ export function contact(d) {
       <h2 class="contact-big split">${splitWords(c.heading || 'Get in touch')}</h2>
       ${has(c.text) ? `<p class="lead-text fade-up" style="margin-top:22px">${fmt(c.text)}</p>` : ''}
       ${has(email) ? `<div class="email-row fade-up"><a class="email-big" href="mailto:${esc(email)}">${esc(email)}</a><button class="copy" data-copy="${esc(email)}">${icon('clipboard-list')} Copy</button></div>` : ''}
+      ${has(p.phone) || has(p.address) ? `<ul class="contact-facts fade-up">${has(p.phone) ? `<li>${icon('phone')}<a href="tel:${esc(String(p.phone).replace(/\s+/g, ''))}">${esc(p.phone)}</a></li>` : ''}${has(p.address) ? `<li>${icon('map-pin')}<span>${esc(p.address)}</span></li>` : ''}</ul>` : ''}
       <div class="split2" style="margin-top:clamp(56px,7vw,96px)">
-        <aside class="side"><span class="kicker">Connect</span><h2>Find me <em>online</em></h2></aside>
+        <aside class="side"><span class="kicker">Connect</span><h2>Contact <em>details</em></h2></aside>
         <div class="contact-links">
           ${has(email) ? `<a class="fade-up" href="mailto:${esc(email)}">${icon('mail')} Email${icon('arrow-up-right', 'arrow')}</a>` : ''}
+          ${has(p.phone) ? `<a class="fade-up" href="tel:${esc(String(p.phone).replace(/\s+/g, ''))}">${icon('phone')} Phone${icon('arrow-up-right', 'arrow')}</a>` : ''}
           ${links.map((l) => `<a class="fade-up" href="${esc(l.url)}"${ext(l.url)}>${icon(l.icon)} ${esc(l.label)}${icon('arrow-up-right', 'arrow')}</a>`).join('')}
         </div>
       </div>
@@ -702,7 +705,7 @@ export function contact(d) {
       </div>` : ''}
       ${base ? `
       <div class="split2">
-        <aside class="side"><span class="kicker">Based in</span><h2>${esc(p.location || base.name)}</h2></aside>
+        <aside class="side"><span class="kicker">Address</span><h2>${esc(p.address || p.location || base.name)}</h2></aside>
         <div class="mapbox mini-map fade-up"><div class="map" id="mini-map"></div></div>
       </div>` : ''}
     </div>

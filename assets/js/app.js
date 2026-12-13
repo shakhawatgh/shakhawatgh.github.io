@@ -16,7 +16,8 @@ function footer(d) {
   <div class="wrap foot">
     <div>
       <a class="brand" href="index.html"><span class="brand-mark">${icon('leaf')}</span>${esc(p.name)}</a>
-      <p>${esc(p.role || '')}${has(p.focus) ? `. ${esc(p.focus)}` : ''}</p>
+      <p>${esc(list(p.headings).join(' · ') || p.role || '')}</p>
+      ${has(p.phone) || has(p.address) ? `<p class="foot-contact">${has(p.phone) ? `<a href="tel:${esc(String(p.phone).replace(/\s+/g, ''))}">${esc(p.phone)}</a>` : ''}${has(p.phone) && has(p.address) ? '<br>' : ''}${has(p.address) ? esc(p.address) : ''}</p>` : ''}
     </div>
     <div><h4>Explore</h4><ul>${nav}</ul></div>
     <div><h4>Connect</h4><ul>${links.map((l) => `<li><a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a></li>`).join('')}</ul></div>
@@ -55,7 +56,7 @@ async function init() {
     main.innerHTML = out.html;
     document.getElementById('site-footer').innerHTML = footer(d);
     const name = d.profile?.name || '';
-    document.title = out.title ? `${out.title} | ${name}` : PAGE === 'home' ? `${name} | ${d.profile?.role || ''}` : `${d.pages?.[PAGE]?.title || PAGE} | ${name}`;
+    document.title = out.title ? `${out.title} | ${name}` : PAGE === 'home' ? `${name} | ${d.profile?.role || d.profile?.position || ''}` : `${d.pages?.[PAGE]?.title || PAGE} | ${name}`;
     if (has(d.site?.description) && PAGE === 'home') document.querySelector('meta[name="description"]')?.setAttribute('content', d.site.description);
     document.querySelectorAll('.brand-name').forEach((el) => { el.textContent = name || el.textContent; });
 
