@@ -682,6 +682,42 @@ projects:
       - "Clearing weeds on a forest slope"
       - "Planting a seedling on a cleared hillside"
 
+  - id: ypsa-water
+    title: "Sustainable Waste Management and Save Water Campaign, Chattogram City"
+    short_title: "YPSA save water campaign, Chattogram"
+    role: "Team Leader"
+    period: "Apr 2023 – Oct 2024"
+    status: "Completed"
+    location: "Chittagong City Corporation"
+    site: chattogram
+    category: "Climate Action & Outreach"
+    themes: [climate]
+    partners:
+      - { role: "Organised by", name: "YPSA (Young Power in Social Action)" }
+      - { role: "Under the project", name: "Building Agency for Youth in Climate Action" }
+    summary: "Our team's campaign under YPSA's youth climate action project, which I led as team leader, cutting daily water wastage across Chattogram City."
+    problem: |
+      YPSA (Young Power in Social Action) ran this work under its Building Agency for Youth in Climate Action project. Within that project, our team ran the Sustainable Waste Management and Save Water Campaign in Chittagong City Corporation, and I was the team's leader.
+
+      In Chattogram, waste and water problems feed into each other. A 2022 CUET study found the city produces about 249 tonnes of plastic waste a day, and about 56% of it goes uncollected and blocks drains and canals. Chattogram WASA lost about 30% of the water it produced in 2023-24. At home, running taps and leaking fittings add to the daily waste.
+    solution: |
+      We held awareness sessions with households, students and local shops on sorting waste and cutting water use. Volunteers went door to door with simple tips like closing taps and fixing leaks. We measured water use before and after to show what was saved.
+    scope:
+      - "Awareness sessions with households, students and local shops"
+      - "Door-to-door outreach on sorting waste and saving water"
+      - "Before-and-after checks of water use"
+    contributions:
+      - "I planned the campaign's goals, target areas and timeline."
+      - "I designed the awareness sessions and outreach materials."
+      - "I led and coordinated the youth team."
+      - "I worked with YPSA and community contacts."
+      - "I tracked the water saved and reported the results."
+    results:
+      - "About 6,471 litres of water saved from daily wastage."
+      - "The campaign showed that small household changes, led by young people, add up in a city already short of water."
+    methods: ["Community awareness", "Behaviour change campaign", "Youth leadership"]
+    captions: []
+
 # ---------------------------------------------------------------------
 #  EXPERIENCE (newest first)
 #  Photos: upload to  assets/img/experience/<id>/  as cover.jpg, 1.jpg, 2.jpg …
@@ -883,7 +919,7 @@ awards:
 # ---------------------------------------------------------------------
 leadership:
   - { title: "Assistant General Secretary",   org: "Masterda Surja Sen Hall Students' Union, University of Chittagong", period: "2025 – present", icon: "users",     text: "Elected with the highest number of student votes." }
-  - { title: "Project Leader",                org: "YPSA · Building Agency for Youth in Climate Action",                 period: "2023 – 2024",    icon: "droplets",  text: "Led a waste and water-saving campaign in Chittagong City that avoided about 6,471 litres of daily water wastage." }
+  - { title: "Team Leader",                   org: "YPSA · Building Agency for Youth in Climate Action",                 period: "2023 – 2024",    icon: "droplets",  text: "Led a waste and water-saving campaign in Chittagong City that avoided about 6,471 litres of daily water wastage." }
   - { title: "Volunteer",                     org: "Institute of Informatics and Development (IID)",                     period: "2023 – 2024",    icon: "landmark",  text: "Organised the \"Youth Inclusion in Democracy\" campaign on campus." }
   - { title: "Founder, Enlightened Window",   org: "Shahrasti, Chandpur",                                                period: "2020 – 2021",    icon: "lightbulb", text: "Free technical education for rural students during COVID-19." }
 
