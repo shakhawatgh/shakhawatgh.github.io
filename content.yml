@@ -74,6 +74,17 @@ news: []
 # ---------------------------------------------------------------------
 #  PAGE HEADERS (title, one-line intro and banner photo of each page)
 # ---------------------------------------------------------------------
+# Home page highlights: a small slideshow under the profile photo (photos in assets/img/highlights/).
+highlights:
+  - { src: "assets/img/highlights/1.jpg", caption: "Raising Dhakijam (Syzygium firmum) seedlings in the nursery" }
+  - { src: "assets/img/highlights/2.jpg", caption: "With an elephant at a forest camp" }
+  - { src: "assets/img/highlights/3.jpg", caption: "Travelling by boat through a mangrove channel" }
+  - { src: "assets/img/highlights/4.jpg", caption: "Holding a large bracket fungus found in the forest" }
+  - { src: "assets/img/highlights/5.jpg", caption: "Speaking at a national workshop on ecological monitoring of the Sundarbans" }
+  - { src: "assets/img/highlights/6.jpg", caption: "In a tall forest at sunset" }
+  - { src: "assets/img/highlights/7.jpg", caption: "Presenting the nature-based slope stabilization guideline at the validation workshop, Cox's Bazar" }
+  - { src: "assets/img/highlights/8.jpg", caption: "Planting a seedling on a hill slope" }
+
 pages:
   home:       { cover: "assets/img/covers/sitakunda.jpg" }
   about:      { title: "About",      lead: "Forest ecologist, restoration practitioner and lifelong learner.",                               cover: "assets/img/covers/lawachara.jpg" }

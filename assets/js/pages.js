@@ -94,23 +94,15 @@ function gallerySection(folder, captions) {
   </section>`;
 }
 
-function showcaseHtml(photos, caps) {
-  const n = photos.length, pad = (x) => String(x).padStart(2, '0');
+function showcaseHtml(photos, caps, opts = {}) {
   return `
-  <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Field photo slideshow" tabindex="0">
+  <div class="showcase${opts.mini ? ' mini' : ''}" role="region" aria-roledescription="carousel" aria-label="${esc(opts.label || 'Field photo slideshow')}" tabindex="0">
     <div class="sc-stage">
-      ${photos.map((u, i) => `<figure class="sc-slide${i === 0 ? ' is-on' : ''}" aria-hidden="${i !== 0}"${i < 2 ? ` style="--photo:url('${esc(u)}')"` : ''}>
+      ${photos.map((u, i) => `<figure class="sc-slide${i === 0 ? ' is-on' : ''}" aria-hidden="${i !== 0}" data-cap="${esc(caps[i] || '')}">
         <img ${i < 2 ? 'src' : 'data-src'}="${esc(u)}" alt="${esc(caps[i] || `Photo ${i + 1}`)}" decoding="async">
-        ${has(caps[i]) ? `<figcaption><span class="sc-num">${pad(i + 1)}</span>${esc(caps[i])}</figcaption>` : ''}
       </figure>`).join('')}
-      <div class="sc-controls">
-        <span class="sc-count" aria-live="polite"><b>01</b> / ${pad(n)}</span>
-        <button class="sc-btn sc-prev" aria-label="Previous photo">${icon('arrow-right')}</button>
-        <button class="sc-btn sc-play" aria-label="Pause slideshow"><span class="i-pause"></span></button>
-        <button class="sc-btn sc-next" aria-label="Next photo">${icon('arrow-right')}</button>
-      </div>
     </div>
-    <div class="sc-bars" aria-hidden="true">${photos.map(() => '<span><i></i></span>').join('')}</div>
+    <p class="sc-cap" aria-live="polite"></p>
   </div>`;
 }
 
@@ -148,6 +140,7 @@ export function home(d) {
   const links = list(p.links).filter((l) => has(l.url) && !/^mailto:/.test(l.url));
   const nums = stats(d);
   const themes = list(d.research?.themes);
+  const hl = list(d.highlights).filter((h) => has(h.src));
   const featured = list(d.projects).filter((x) => x.featured).slice(0, 3);
   const current = list(d.experience)[0];
   const ms = list(d.manuscripts_under_review)[0];
@@ -177,7 +170,10 @@ export function home(d) {
           ${links.length ? `<div class="socials">${links.map((l) => `<a class="social" href="${esc(l.url)}"${ext(l.url)} aria-label="${esc(l.label)}" title="${esc(l.label)}">${icon(l.icon)}</a>`).join('')}</div>` : ''}
         </div>
       </div>
-      ${has(p.photo) ? `<div class="portrait fade-up" style="--d:.3s"><div class="portrait-img"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}"></div></div>` : ''}
+      <div class="home-side">
+        ${has(p.photo) ? `<div class="portrait fade-up" style="--d:.3s"><div class="portrait-img"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}"></div></div>` : ''}
+        ${hl.length ? `<div class="home-highlights fade-up" style="--d:.5s">${showcaseHtml(hl.map((h) => h.src), hl.map((h) => h.caption), { mini: true, label: 'Highlights of my work' })}</div>` : ''}
+      </div>
     </div>
     <div class="now"><div class="wrap">
       <span class="now-pos">${icon('map-pin')}<span>${has(p.unit) ? `${esc(p.unit)}, ` : ''}<b>${esc(p.organization_short || p.organization || '')}</b>${has(p.location) ? ` · ${esc(p.location)}` : ''}</span></span>
@@ -249,6 +245,7 @@ export function home(d) {
     after() {
       fireflies(document.querySelector('.fireflies'));
       scrollWords(document.querySelector('.statement'));
+      showcase(document.querySelector('.home-highlights .showcase'));
     },
   };
 }

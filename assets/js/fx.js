@@ -218,19 +218,17 @@ export function lightbox(figures) {
   lb.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) show(i + (e.clientX < sx ? 1 : -1)); sx = null; });
 }
 
-/* ---------------------------------------------------------------- showcase: photos slide in, hold, slide out */
+/* ---------------------------------------------------------------- showcase: photos slide in from the side, hold, slide out */
 export function showcase(root) {
   if (!root) return;
   const slides = [...root.querySelectorAll('.sc-slide')];
-  const bars = [...root.querySelectorAll('.sc-bars > span')];
-  const thumbs = [...root.querySelectorAll('.sc-thumb')];
-  const count = root.querySelector('.sc-count b');
-  const playBtn = root.querySelector('.sc-play');
+  const cap = root.querySelector('.sc-cap');
   const n = slides.length, HOLD = 3000;
-  let i = 0, playing = !reduced && n > 1, visible = false, timer = null, t0 = 0, left = HOLD;
-  const load = (k) => { const sl = slides[(k + n) % n], im = sl.querySelector('img[data-src]'); if (im) { sl.style.setProperty('--photo', `url('${im.dataset.src}')`); im.src = im.dataset.src; im.removeAttribute('data-src'); } };
-  const loadThumbs = () => thumbs.forEach((b) => { const im = b.querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
-  const running = () => playing && visible && !document.hidden;
+  let i = 0, visible = false, timer = null;
+  const shape = (im) => { const f = () => im.closest('.sc-slide').classList.toggle('tall', im.naturalHeight > im.naturalWidth * 1.05); im.complete && im.naturalWidth ? f() : im.addEventListener('load', f, { once: true }); };
+  const load = (k) => { const im = slides[(k + n) % n].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+  slides.forEach((s) => { const im = s.querySelector('img[src]'); if (im) shape(im); });
+  const running = () => n > 1 && !reduced && visible && !document.hidden;
   const place = (el, x, animate) => {
     el.style.transition = animate ? '' : 'none';
     el.style.transform = `translate3d(${x}%,0,0)`;
@@ -239,20 +237,16 @@ export function showcase(root) {
   slides.forEach((s, k) => place(s, k === 0 ? 0 : 100, false));
   const paint = () => {
     slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
-    thumbs.forEach((b, k) => b.classList.toggle('is-on', k === i));
-    bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.classList.remove('run', 'held'); b.style.removeProperty('--left'); });
-    count.textContent = String(i + 1).padStart(2, '0');
-    const t = thumbs[i]; if (t) t.parentElement.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.clientWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
-    load(i + 1); load(i + 2); load(i - 1);
+    if (cap) {
+      const t = slides[i].dataset.cap || '';
+      cap.classList.remove('in'); void cap.offsetWidth;
+      cap.textContent = t; cap.hidden = !t; cap.classList.add('in');
+    }
+    [i + 1, i + 2, i - 1].forEach((k) => { load(k); const im = slides[(k + n) % n].querySelector('img'); if (im && im.src) shape(im); });
   };
-  const stop = () => { if (timer) { clearTimeout(timer); timer = null; left = Math.max(0, left - (performance.now() - t0)); } const b = bars[i]; if (b && b.classList.contains('run')) { b.style.setProperty('--left', left / HOLD); b.classList.remove('run'); b.classList.add('held'); } };
-  const start = () => {
-    if (timer || !running()) return;
-    const b = bars[i]; b.classList.remove('held'); void b.offsetWidth;
-    b.style.setProperty('--dur', `${left}ms`); b.style.setProperty('--from', 1 - left / HOLD); b.classList.add('run');
-    t0 = performance.now(); timer = setTimeout(() => { timer = null; go(i + 1, 1); }, left);
-  };
-  // dir 1: new photo enters from the right and the old one leaves to the left; dir -1 the reverse.
+  const stop = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  const start = () => { if (!timer && running()) timer = setTimeout(() => { timer = null; go(i + 1, 1); }, HOLD); };
+  // dir 1: the new photo slides in from the right while the old one slides out to the left; dir -1 the reverse.
   const go = (k, dir) => {
     k = (k + n) % n;
     if (k === i) return;
@@ -262,24 +256,16 @@ export function showcase(root) {
     place(inn, dir * 100, false);
     place(inn, 0, !reduced);
     place(out, -dir * 100, !reduced);
-    i = k; left = HOLD; paint(); start();
+    i = k; paint(); start();
   };
   const sync = () => { running() ? start() : stop(); };
-  const setPlay = (v) => { playing = v; root.classList.toggle('paused', !v); playBtn.setAttribute('aria-label', v ? 'Pause slideshow' : 'Play slideshow'); sync(); };
-  root.querySelector('.sc-prev').onclick = () => go(i - 1, -1);
-  root.querySelector('.sc-next').onclick = () => go(i + 1, 1);
-  playBtn.onclick = () => setPlay(!playing);
-  thumbs.forEach((b, k) => { b.onclick = () => go(k, k > i ? 1 : -1); });
-  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1, -1); if (e.key === 'ArrowRight') go(i + 1, 1); if (e.key === ' ' && e.target === root) { e.preventDefault(); setPlay(!playing); } });
+  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1, -1); if (e.key === 'ArrowRight') go(i + 1, 1); });
   let sx = null;
   root.addEventListener('pointerdown', (e) => { sx = e.clientX; }, { passive: true });
   root.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 45) { const d = e.clientX < sx ? 1 : -1; go(i + d, d); } sx = null; });
   document.addEventListener('visibilitychange', sync);
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loadThumbs(); sync(); }, { threshold: 0.3 }).observe(root);
-  else { visible = true; loadThumbs(); }
-  root.classList.toggle('paused', !playing);
-  if (!playing) playBtn.setAttribute('aria-label', 'Play slideshow');
-  if (n < 2) root.classList.add('single');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.3 }).observe(root);
+  else visible = true;
   paint(); sync();
 }
 
