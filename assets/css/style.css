@@ -188,8 +188,14 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 .home-grid h1 { font-size: clamp(3.2rem, 9vw, 7.6rem); max-width: none; letter-spacing: -.045em; line-height: .95; }
 .home-role { margin-top: 24px; font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-style: italic; color: var(--moss); font-weight: 400; }
 .home-pos { text-transform: none; letter-spacing: .02em; font-size: .82rem; line-height: 1.4; border-radius: 18px; max-width: 100%; }
-.home-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
-.home-tags i { font-style: normal; font-size: 1.25em; line-height: 1; margin: 0 10px; color: var(--moss); }
+.home-tags { letter-spacing: 0; }
+.home-tags i { font-style: normal; font-size: 1.3em; line-height: 0; vertical-align: -.08em; margin: 0 .2em; color: var(--moss); }
+/* On computers the headings sit on one line; the text scales with the column so it always fits. */
+@media (min-width: 1200px) {
+  .home-grid.wrap { --wrap: 1400px; }
+  .home-copy { container-type: inline-size; }
+  .home-tags { white-space: nowrap; font-size: min(1.05rem, 1.38cqi); }
+}
 .result-card { display: inline-flex; align-items: center; gap: 16px; margin-top: 22px; padding: 12px 20px; border: 1px solid rgba(232, 196, 110, .55); border-left: 4px solid #e8c46e; border-radius: 4px 16px 16px 4px; background: linear-gradient(90deg, rgba(232, 196, 110, .16), rgba(232, 196, 110, .03)); }
 .rc-label { font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #e8c46e; }
 .rc-value { font-size: 1rem; color: var(--ink-2); }
