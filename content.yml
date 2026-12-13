@@ -274,7 +274,15 @@ projects:
       - "Inception workshop held at the Department of Environment to validate the report and the plan for the full study."
       - "Full damage assessment, restoration options and feasibility study under way."
     methods: ["Environmental impact assessment", "Damage assessment", "Restoration planning", "Feasibility study"]
-    captions: []
+    captions:
+      - "Polluted canal running beside a brick field"
+      - "Waterbody and sluice structure in the study area"
+      - "Eroded gully beside a fence marking an elephant movement path"
+      - "Interviewing a local community member"
+      - "Walking the area with a key informant"
+      - "Talking with a local community member at a brick field"
+      - "Interviewing a key informant"
+      - "Group discussion with key informants"
 
   - id: kepz-carbon
     title: "Flora Diversity Monitoring and Carbon Assessment of the Korean Export Processing Zone"
