@@ -557,7 +557,13 @@ projects:
     results:
       - "Household and FGD data delivered for CODEC's post-evaluation of the project."
     methods: ["Household survey", "FGD"]
-    captions: []
+    captions:
+      - "Focus group discussion with local community members under a tree"
+      - "Small group discussion with women from the community"
+      - "The focus group discussion from another angle"
+      - "Talking with local community members outside a bamboo house"
+      - "The field team together at night"
+      - "Standing in a betel nut palm grove"
 
   - id: hec-survey
     title: "Human–Elephant Conflict Survey in the Forests of Cox's Bazar"
