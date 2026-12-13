@@ -227,7 +227,15 @@ projects:
       - "Draft guideline prepared and reviewed."
       - "Final guideline on nature-based slope stabilization and ecological restoration prepared."
     methods: ["Nature-based solutions", "Slope stabilization", "Species selection", "Silviculture", "Ecological restoration"]
-    captions: []
+    captions:
+      - "Terraced hill slopes held with bamboo crib walls, with work under way on the slopes"
+      - "Presenting at the Consultation and Validation Workshop on the guideline, Cox's Bazar, 5 November 2026"
+      - "Close view of a slope terraced with bamboo crib walls"
+      - "A speaker addresses the validation workshop"
+      - "Bamboo crib wall at the foot of a bare slope"
+      - "Presenting guidance on managing the vegetation life cycle"
+      - "Presenting the guideline to workshop participants"
+      - "Participants at the validation workshop"
 
   # From Shakhawat's call, 12 Dec.
   - id: coxs-damage-assessment
