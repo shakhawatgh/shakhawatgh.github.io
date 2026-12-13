@@ -34,7 +34,7 @@ profile:
   organization_short: "CEGIS"
   organization_url: "https://www.cegisbd.com/"
   location: "Dhaka, Bangladesh"
-  photo: "assets/img/profile.jpg"
+  photo: "assets/img/profile-photo.jpg"
   # Short summary shown on the home page (2 to 3 sentences). Words between ** ** are highlighted.
   summary: >-
     I study how **forest ecosystems** are structured, how their **biodiversity** can be
@@ -615,6 +615,7 @@ projects:
       - "Looking over the fields with a response team member"
       - "A deep path cut between hills"
       - "Focus group discussion with response team members under a tree"
+      - "A herd of wild elephants moving through the forest"
 
   - id: miyawaki
     title: "Teijin–IFESCU Miyawaki Forest, University of Chittagong"
