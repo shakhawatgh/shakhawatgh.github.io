@@ -663,7 +663,10 @@ projects:
       - "Targeted invasive plants removed from the team's assigned areas."
       - "Native vegetation began recovering in the cleared patches."
     methods: ["Invasive species management", "Ecological restoration"]
-    captions: []
+    captions:
+      - "Dense ground cover with small yellow flowers, seen from above"
+      - "Clearing weeds on a forest slope"
+      - "Planting a seedling on a cleared hillside"
 
 # ---------------------------------------------------------------------
 #  EXPERIENCE (newest first)
