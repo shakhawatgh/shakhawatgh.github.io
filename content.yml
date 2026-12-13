@@ -509,13 +509,26 @@ projects:
     category: "Restoration & NbS"
     themes: [nbs, ecology, biodiversity]
     partners:
-      - { role: "Partners", name: "Teijin & IFESCU, University of Chittagong" }
+      - { role: "Funded by",      name: "Teijin Aramid, Netherlands" }
+      - { role: "Implemented by", name: "IFESCU, University of Chittagong" }
     summary: "Designing, establishing and managing a dense native-species Miyawaki forest on campus."
+    problem: |
+      Ordinary plantations take decades to close their canopy and often use only a few species. So they hold little of the native life of Chattogram's hill forests.
+    solution: |
+      The Miyawaki method plants many native species close together, in layers, on loosened and mulched soil, so a dense forest forms in a few years. Teijin and IFESCU set up the campus forest to capture carbon and bring back biodiversity.
     scope:
-      - "Design and establishment of a Miyawaki forest"
-      - "Ongoing maintenance and management"
+      - "Site preparation and soil improvement"
+      - "Native species chosen for canopy, subcanopy and shrub layers"
+      - "Dense mixed planting and mulching"
+      - "Watering, weeding and care in the first years"
     contributions:
-      - "Took part in designing, establishing and managing a Miyawaki-method native forest on campus."
+      - "Helped plan the forest: site selection, layout and the planting schedule."
+      - "Designed the planting plan, choosing native species for the canopy, subcanopy and shrub layers and how densely to mix them."
+      - "Managed site preparation and planting on the ground, coordinating volunteers and the nursery seedlings."
+      - "Organised the aftercare in the first years: watering, weeding, replacing dead seedlings and tracking survival and growth."
+    results:
+      - "A dense native-species Miyawaki forest established on campus."
+      - "Teijin renewed its support to expand the plantation."
     methods: ["Miyawaki method", "Native species planting"]
     captions: []
 
