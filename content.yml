@@ -502,7 +502,12 @@ projects:
     results:
       - "Field and interview data delivered to TERI for the valuation study."
     methods: ["Ecosystem service valuation", "Key informant interviews"]
-    captions: []
+    captions:
+      - "The field team at a SUFAL Project enrichment plantation, Bariyadhala beat, Chattogram North Forest Division"
+      - "Going over the Chittagong North Forest Division map"
+      - "Meeting with forest officials"
+      - "The field team at the enrichment plantation signboard"
+      - "Taking notes over the forest division map"
 
   - id: codec-livelihood
     title: "Post-evaluation of the Community Development and Livelihood Project, Cox's Bazar South Forest Division"
