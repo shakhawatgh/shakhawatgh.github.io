@@ -150,7 +150,6 @@ export function home(d) {
   const current = list(d.experience)[0];
   const ms = list(d.manuscripts_under_review)[0];
   const leads = list(d.projects).filter((x) => /lead/i.test(x.role) && /ongoing/i.test(x.status || ''));
-  const bsc = list(d.education).find((e) => e.result);
   const news = list(d.news);
 
   // summary → words; **key phrases** highlighted
@@ -168,8 +167,7 @@ export function home(d) {
       <div>
         ${has(p.position) ? `<span class="pill home-pos fade-up"><span class="dot"></span><span>${esc(p.position)}${has(p.organization) ? `, ${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></span>` : ''}
         <h1 class="split" style="margin-top:26px">${splitWords(p.name)}</h1>
-        ${list(p.headings).length ? `<ul class="home-tags fade-up" style="--d:.45s">${list(p.headings).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
-        ${bsc && bsc.result ? `<a class="result-badge fade-up" style="--d:.55s" href="education.html"><b>${esc(bsc.result.value)}</b><span class="rb-scale">/ ${esc(bsc.result.scale)}</span><span class="rb-label">${esc(bsc.result.label)} · ${esc(bsc.degree)}</span></a>` : ''}
+        ${list(p.headings).length ? `<p class="home-focus home-tags fade-up" style="--d:.45s">${list(p.headings).map((h) => `<span>${esc(h)}</span>`).join('<i aria-hidden="true">•</i>')}</p>` : ''}
         <div class="home-actions fade-up" style="--d:.7s">
           <a class="btn btn-solid" href="research.html">Explore my research ${arrow()}</a>
           <a class="btn btn-line" href="contact.html">Get in touch</a>

@@ -276,6 +276,16 @@ export function heroSlides(root) {
   if (!root) return;
   const slides = [...root.querySelectorAll('.bg-slide')];
   const n = slides.length, HOLD = 5000;
+  // Show a photo whole when filling the banner would cut away well over a third of it.
+  const fit = (im) => {
+    if (!im.naturalWidth) return;
+    const box = root.getBoundingClientRect();
+    const a = im.naturalWidth / im.naturalHeight, b = box.width / Math.max(1, box.height);
+    im.classList.toggle('whole', Math.min(a, b) / Math.max(a, b) < 0.6);
+  };
+  const imgs = slides.map((s) => s.querySelector('img'));
+  imgs.forEach((im) => { if (im.complete) fit(im); im.addEventListener('load', () => fit(im)); });
+  addEventListener('resize', () => imgs.forEach(fit));
   if (n < 2 || reduced) return;
   let i = 0, timer = null;
   const load = (k) => { const im = slides[(k + n) % n].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };

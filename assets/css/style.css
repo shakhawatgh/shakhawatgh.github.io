@@ -152,6 +152,11 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 .bg-show { overflow: hidden; }
 .bg-slide { position: absolute; inset: 0; transform: translate3d(100%, 0, 0); transition: transform 1.4s cubic-bezier(.65, 0, .25, 1); will-change: transform; }
 .bg-slide.is-on { transform: none; }
+/* own photos: no slow zoom, and photos whose shape differs a lot from the banner are shown whole */
+.bg-show { inset: -3% 0 0 0; background: var(--bg); }
+.hero:has(.bg-show) { min-height: min(86vh, 820px); }
+.bg-show img { animation: none; transform: none; }
+.bg-show img.whole { object-fit: contain; }
 .hero::before { /* green tint + fade into page */
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
@@ -183,13 +188,8 @@ main.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s
 .home-grid h1 { font-size: clamp(3.2rem, 9vw, 7.6rem); max-width: none; letter-spacing: -.045em; line-height: .95; }
 .home-role { margin-top: 24px; font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-style: italic; color: var(--moss); font-weight: 400; }
 .home-pos { text-transform: none; letter-spacing: .02em; font-size: .82rem; line-height: 1.4; border-radius: 18px; max-width: 100%; }
-.home-tags { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; max-width: 62ch; font-size: clamp(.92rem, 1.25vw, 1.04rem); color: var(--ink-2); }
-.home-tags li:not(:last-child)::after { content: "|"; margin: 0 12px; color: var(--moss); opacity: .7; }
-.result-badge { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 22px; padding: 9px 16px 9px 14px; border: 1px solid rgba(232, 196, 110, .55); border-left: 4px solid #e8c46e; border-radius: 4px 14px 14px 4px; background: linear-gradient(90deg, rgba(232, 196, 110, .16), rgba(232, 196, 110, .03)); color: var(--ink); transition: background .3s; }
-.result-badge:hover { background: rgba(232, 196, 110, .2); }
-.result-badge b { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: #f0d48a; line-height: 1; }
-.rb-scale { font-size: .9rem; color: var(--ink-2); }
-.rb-label { font-size: .84rem; color: var(--ink-2); letter-spacing: .02em; }
+.home-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.home-tags i { font-style: normal; font-size: 1.25em; line-height: 1; margin: 0 10px; color: var(--moss); }
 .result-card { display: inline-flex; align-items: center; gap: 16px; margin-top: 22px; padding: 12px 20px; border: 1px solid rgba(232, 196, 110, .55); border-left: 4px solid #e8c46e; border-radius: 4px 16px 16px 4px; background: linear-gradient(90deg, rgba(232, 196, 110, .16), rgba(232, 196, 110, .03)); }
 .rc-label { font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #e8c46e; }
 .rc-value { font-size: 1rem; color: var(--ink-2); }

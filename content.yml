@@ -28,7 +28,7 @@ profile:
   name: "Shakhawat Hossain"
   role: ""
   # Field headings shown under the name on the home page.
-  headings: ["Forest Ecology", "Biodiversity Conservation", "Ecosystem Restoration", "Carbon Assessment", "Remote Sensing and GIS", "Climate Change and Policy"]
+  headings: ["Forest Ecology", "Biodiversity", "Restoration", "Carbon Assessment", "GIS and Remote Sensing", "Climate Policy"]
   focus: ""
   position: "Research Consultant"
   unit: "Ecology, Forestry & Biodiversity Division"
