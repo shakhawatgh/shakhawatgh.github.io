@@ -145,7 +145,7 @@ export function home(d) {
   const links = list(p.links).filter((l) => has(l.url) && !/^mailto:/.test(l.url));
   const nums = stats(d);
   const themes = list(d.research?.themes);
-  const hl = list(d.highlights).filter((h) => has(h.src));
+  const hl = list(d.highlight_photos).filter((h) => has(h.src));
   const featured = list(d.projects).filter((x) => x.featured).slice(0, 3);
   const current = list(d.experience)[0];
   const ms = list(d.manuscripts_under_review)[0];

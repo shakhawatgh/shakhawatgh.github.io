@@ -74,8 +74,8 @@ news: []
 # ---------------------------------------------------------------------
 #  PAGE HEADERS (title, one-line intro and banner photo of each page)
 # ---------------------------------------------------------------------
-# Home page highlights: a small slideshow under the profile photo (photos in assets/img/highlights/).
-highlights:
+# Home page highlight photos: a small slideshow under the profile photo (photos in assets/img/highlights/).
+highlight_photos:
   - { src: "assets/img/highlights/1.jpg", caption: "Raising Dhakijam (Syzygium firmum) seedlings in the nursery" }
   - { src: "assets/img/highlights/2.jpg", caption: "With an elephant at a forest camp" }
   - { src: "assets/img/highlights/3.jpg", caption: "Travelling by boat through a mangrove channel" }
