@@ -166,16 +166,18 @@ export function home(d) {
     <div class="wrap home-grid">
       <div class="home-copy">
         <h1 class="split">${splitWords(p.name)}</h1>
-        ${has(p.position) ? `<p class="home-pos fade-up" style="--d:.3s"><span class="dot"></span><span><b>${esc(p.position)}</b>${has(p.organization) ? `<br>${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></p>` : ''}
+        ${has(p.position) ? `<p class="home-pos fade-up" style="--d:.3s"><span class="pos-ic" aria-hidden="true">${icon('microscope')}</span><span><b>${esc(p.position)}</b>${has(p.organization) ? `<br>${esc(p.organization)}${has(p.organization_short) ? ` (${esc(p.organization_short)})` : ''}` : ''}</span></p>` : ''}
+      </div>
+      <div class="home-side">
+        ${has(p.photo) ? `<div class="portrait fade-up" style="--d:.3s"><div class="portrait-img"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}"></div></div>` : ''}
+      </div>
+      <div class="home-more">
         ${list(p.headings).length ? `<p class="home-focus home-tags fade-up" style="--d:.45s">${list(p.headings).map((h) => esc(h)).join(' <i aria-hidden="true">•</i> ')}</p>` : ''}
         <div class="home-actions fade-up" style="--d:.7s">
           <a class="btn btn-solid" href="research.html">Explore my research ${arrow()}</a>
           <a class="btn btn-line" href="contact.html">Get in touch</a>
           ${links.length ? `<div class="socials">${links.map((l) => `<a class="social" href="${esc(l.url)}"${ext(l.url)} aria-label="${esc(l.label)}" title="${esc(l.label)}">${icon(l.icon)}</a>`).join('')}</div>` : ''}
         </div>
-      </div>
-      <div class="home-side">
-        ${has(p.photo) ? `<div class="portrait fade-up" style="--d:.3s"><div class="portrait-img"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}"></div></div>` : ''}
       </div>
     </div>
     <div class="now"><div class="wrap">
