@@ -447,11 +447,21 @@ projects:
     partners:
       - { role: "With", name: "The Energy and Resources Institute (TERI)" }
     summary: "Field data collection for valuing the ecosystem services of a hill-forest reserve."
+    problem: |
+      The Ramgarh–Sitakunda Reserved Forests are among the last hill forests near Chattogram. They supply timber, fuelwood and food, hold soil on steep slopes, feed streams and store carbon, yet these services rarely appear in planning decisions, and the forest keeps losing ground to encroachment and over-extraction.
+    solution: |
+      Putting a value on what the forest provides gives managers and policymakers a clearer case for protecting it. TERI's study gathered field and stakeholder data to estimate the value of the forest's main ecosystem services.
     scope:
       - "Field data for ecosystem service valuation"
       - "Interviews with forest rangers and relevant personnel"
+      - "Information on forest products, use and dependence"
     contributions:
-      - "Collected field data and interviewed forest staff."
+      - "Planned field visits and interview schedules with the team across the reserve."
+      - "Coordinated with forest range offices to arrange interviews with rangers and staff."
+      - "Carried out key informant interviews and collected field data for the valuation."
+      - "Checked and organised the data before handing it over for analysis."
+    results:
+      - "Field and interview data delivered to TERI for the valuation study."
     methods: ["Ecosystem service valuation", "Key informant interviews"]
     captions: []
 
@@ -469,11 +479,21 @@ projects:
       - { role: "With", name: "Community Development Centre (CODEC)" }
       - { role: "Project manager", name: "Prof. Dr. Mohammad Mosharraf Hossain" }
     summary: "Evaluating a livelihood programme for forest-dependent communities."
+    problem: |
+      Many households around the forests of Cox's Bazar South Forest Division depend on the forest for fuelwood, building material and income. That dependence puts steady pressure on already degraded forests.
+    solution: |
+      The Community Development and Livelihood Project offered forest-dependent households other ways to earn a living. This post-evaluation looked at whether it had changed incomes, living conditions and reliance on the forest.
     scope:
       - "Household surveys and FGDs with beneficiaries"
       - "Livelihood and socioeconomic data collection"
+      - "Assessment of changes in forest dependence"
     contributions:
-      - "Conducted household surveys and FGDs and documented socioeconomic data."
+      - "Planned household visits and FGD sessions with the evaluation team."
+      - "Coordinated with community members and local contacts to organise the FGDs."
+      - "Conducted household surveys and facilitated FGDs with beneficiaries."
+      - "Documented and checked the socioeconomic data for the evaluation report."
+    results:
+      - "Household and FGD data delivered for CODEC's post-evaluation of the project."
     methods: ["Household survey", "FGD"]
     captions: []
 
@@ -490,11 +510,21 @@ projects:
     partners:
       - { role: "With", name: "International Union for Conservation of Nature (IUCN)" }
     summary: "Documenting human–elephant conflict in communities bordering forest habitat of the Asian elephant."
+    problem: |
+      Cox's Bazar's forests are one of the last homes of the Asian elephant, which is critically endangered in Bangladesh. Settlements, farms and the Rohingya camps have cut through their habitat and movement routes, so elephants now often damage crops and homes, and people and elephants are hurt or killed.
+    solution: |
+      IUCN's survey documented where and how conflict happens and how elephants move through the forest buffer, to guide measures that keep both people and elephants safe.
     scope:
       - "Household surveys on human–elephant conflict"
       - "Tracking elephant movement across forest buffer areas"
+      - "Data screening and entry"
     contributions:
-      - "Conducted household surveys, screened and entered data, and tracked elephant movement."
+      - "Planned survey routes and household coverage in the buffer villages with the team."
+      - "Coordinated with community members to reach affected households."
+      - "Conducted household surveys and recorded signs of elephant movement in the field."
+      - "Managed data screening and entry to keep the survey records accurate."
+    results:
+      - "Household conflict data and elephant movement records delivered to IUCN."
     methods: ["Household survey", "Wildlife tracking"]
     captions: []
 
@@ -545,11 +575,23 @@ projects:
     partners:
       - { role: "Initiative", name: "EcoRevive CU, University of Chittagong" }
     summary: "Removing targeted invasive alien plants to help native vegetation recover across the campus."
+    problem: |
+      Invasive alien plants spread fast in Bangladesh's hill landscapes. They crowd out native plants and stop native seedlings from growing beneath them. A national survey by IUCN and the Forest Department lists Assam lata, Mikania and Lantana among the most harmful. On the campus hills they were smothering native vegetation.
+    solution: |
+      EcoRevive CU removed targeted invasive species from affected patches and followed up on regrowth, so native vegetation could recover by itself.
     scope:
-      - "Removal of targeted invasive alien plant species"
-      - "Support for native vegetation recovery"
+      - "Survey and marking of invaded patches"
+      - "Removal of targeted invasive alien plants"
+      - "Safe disposal so they don't spread again"
+      - "Follow-up on regrowth and native recovery"
     contributions:
-      - "Led the GreenWave team that removed invasive alien plants to help native vegetation recover on campus."
+      - "Planned the GreenWave team's work: which patches to clear, in what order and on what schedule."
+      - "Led the survey to find and mark invaded areas, and chose removal methods for each species."
+      - "Managed and coordinated team members during removal and disposal."
+      - "Monitored regrowth and native recovery, and reported progress to the EcoRevive organisers."
+    results:
+      - "Targeted invasive plants removed from the team's assigned areas."
+      - "Native vegetation began recovering in the cleared patches."
     methods: ["Invasive species management", "Ecological restoration"]
     captions: []
 
@@ -655,7 +697,8 @@ experience:
     site: sitakunda
     summary: "Ecosystem-service valuation fieldwork in a hill-forest reserve."
     responsibilities:
-      - "Field data collection and interviews with forest staff."
+      - "Planned field visits and coordinated interviews with forest rangers and staff."
+      - "Collected field and interview data for the valuation."
     projects: [sitakunda-es]
     captions: []
 
@@ -685,7 +728,8 @@ experience:
     site: coxsbazar
     summary: "Post-evaluation of a livelihood project with forest-dependent communities."
     responsibilities:
-      - "Household surveys, FGDs and socioeconomic data documentation."
+      - "Planned and organised household visits and FGDs with beneficiaries."
+      - "Conducted surveys and FGDs and documented socioeconomic data."
     projects: [codec-livelihood]
     captions: []
 
@@ -699,7 +743,8 @@ experience:
     site: coxsbazar
     summary: "Human–elephant conflict surveys and elephant movement tracking."
     responsibilities:
-      - "Household surveys, data screening and elephant movement tracking."
+      - "Planned survey coverage in buffer villages and coordinated with communities."
+      - "Conducted household surveys, tracked elephant movement and managed data screening."
     projects: [hec-survey]
     captions: []
 
