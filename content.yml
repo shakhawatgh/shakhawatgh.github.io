@@ -456,10 +456,10 @@ projects:
       - "Interviews with forest rangers and relevant personnel"
       - "Information on forest products, use and dependence"
     contributions:
-      - "Planned field visits and interview schedules with the team across the reserve."
-      - "Coordinated with forest range offices to arrange interviews with rangers and staff."
-      - "Carried out key informant interviews and collected field data for the valuation."
-      - "Checked and organised the data before handing it over for analysis."
+      - "Collected field data on forest products, use and ecosystem services across the reserve."
+      - "Conducted key informant interviews with forest rangers and relevant staff."
+      - "Planned field visits and interview schedules, and coordinated with forest range offices."
+      - "Checked and organised the collected data before handing it over for analysis."
     results:
       - "Field and interview data delivered to TERI for the valuation study."
     methods: ["Ecosystem service valuation", "Key informant interviews"]
@@ -488,10 +488,10 @@ projects:
       - "Livelihood and socioeconomic data collection"
       - "Assessment of changes in forest dependence"
     contributions:
-      - "Planned household visits and FGD sessions with the evaluation team."
-      - "Coordinated with community members and local contacts to organise the FGDs."
-      - "Conducted household surveys and facilitated FGDs with beneficiaries."
-      - "Documented and checked the socioeconomic data for the evaluation report."
+      - "Collected household-level livelihood and socioeconomic data from project beneficiaries."
+      - "Conducted household surveys and facilitated FGDs on income, living conditions and forest dependence."
+      - "Planned household visits and FGD sessions, and coordinated with community members to organise them."
+      - "Documented and checked the collected data for the evaluation report."
     results:
       - "Household and FGD data delivered for CODEC's post-evaluation of the project."
     methods: ["Household survey", "FGD"]
@@ -519,10 +519,10 @@ projects:
       - "Tracking elephant movement across forest buffer areas"
       - "Data screening and entry"
     contributions:
-      - "Planned survey routes and household coverage in the buffer villages with the team."
-      - "Coordinated with community members to reach affected households."
-      - "Conducted household surveys and recorded signs of elephant movement in the field."
-      - "Managed data screening and entry to keep the survey records accurate."
+      - "Collected household data on crop, property and human losses from elephant conflict."
+      - "Collected field data on elephant movement, recording signs and routes across forest buffer areas."
+      - "Planned survey routes and household coverage, and coordinated with affected communities."
+      - "Screened and entered the survey data to keep the records accurate."
     results:
       - "Household conflict data and elephant movement records delivered to IUCN."
     methods: ["Household survey", "Wildlife tracking"]
@@ -697,8 +697,8 @@ experience:
     site: sitakunda
     summary: "Ecosystem-service valuation fieldwork in a hill-forest reserve."
     responsibilities:
+      - "Collected field and interview data for the ecosystem service valuation."
       - "Planned field visits and coordinated interviews with forest rangers and staff."
-      - "Collected field and interview data for the valuation."
     projects: [sitakunda-es]
     captions: []
 
@@ -728,8 +728,8 @@ experience:
     site: coxsbazar
     summary: "Post-evaluation of a livelihood project with forest-dependent communities."
     responsibilities:
+      - "Collected livelihood and socioeconomic data through household surveys and FGDs."
       - "Planned and organised household visits and FGDs with beneficiaries."
-      - "Conducted surveys and FGDs and documented socioeconomic data."
     projects: [codec-livelihood]
     captions: []
 
@@ -743,8 +743,8 @@ experience:
     site: coxsbazar
     summary: "Human–elephant conflict surveys and elephant movement tracking."
     responsibilities:
-      - "Planned survey coverage in buffer villages and coordinated with communities."
-      - "Conducted household surveys, tracked elephant movement and managed data screening."
+      - "Collected household conflict data and elephant movement data in the field."
+      - "Planned survey coverage in buffer villages, coordinated with communities and screened the data."
     projects: [hec-survey]
     captions: []
 
