@@ -573,7 +573,15 @@ projects:
       - "A dense native-species Miyawaki forest established on campus."
       - "Teijin renewed its support to expand the plantation."
     methods: ["Miyawaki method", "Native species planting"]
-    captions: []
+    captions:
+      - "Native seedlings raised in the nursery, ready for planting"
+      - "The site just after planting"
+      - "Densely planted slope beside the canal, protected with bamboo fencing"
+      - "The young Miyawaki forest from above (photo: ri2roy)"
+      - "Inside the young forest, with tagged trees along the path"
+      - "Dense canopy along the river bank"
+      - "Layers of native trees and shrubs filling in"
+      - "Thick native foliage covering the ground"
 
   - id: ecorevive
     title: "EcoRevive CU: Removing Invasive Alien Plants for Native Vegetation Recovery"
