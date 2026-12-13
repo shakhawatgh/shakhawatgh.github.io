@@ -48,4 +48,4 @@ Tips: landscape photos work best for `cover.jpg`. Keep each file under about 500
 ## Your portrait and the cover pictures
 
 - Portrait: replace `assets/img/profile.jpg` (portrait orientation, around 800 × 1000 px).
-- Page cover pictures (top of Home, About, Research …) are set under `pages:` in `content.yml`. Put your own photo in `assets/img/covers/` and change the path there. If you replace a Wikimedia photo, also remove its entry under `credits:`.
+- The photos that slide behind the top of Home, About, Research and the other main pages are listed under `backgrounds:` in `content.yml`. Put a photo in `assets/img/backgrounds/` and add its path to that list.
