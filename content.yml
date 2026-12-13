@@ -482,7 +482,14 @@ projects:
     results:
       - "Species composition and ecosystem services (air pollution removal, carbon storage, avoided runoff) estimated with i-Tree Eco."
     methods: ["i-Tree Eco", "Urban forest inventory", "Social survey"]
-    captions: []
+    captions:
+      - "Taking a reading with a hand-held instrument in a city lane"
+      - "The survey team in front of the Academic Building"
+      - "Photographing street trees for the inventory"
+      - "Team briefing before fieldwork"
+      - "Measuring with a rangefinder beside a roadside waste dump"
+      - "Surveying trees along a main road"
+      - "Measuring tree height with a rangefinder, diameter tape in hand"
 
   - id: sitakunda-es
     title: "Ecosystem Service Valuation of the Ramgarh–Sitakunda Reserved Forests"
