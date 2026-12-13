@@ -1,5 +1,5 @@
 // Motion & interaction: reveals, counters, fireflies, parallax, lightbox, map, filters…
-import { esc, has, list, icon } from './lib.js?v=20261213c';
+import { esc, has, list, icon } from './lib.js?v=20261213d';
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;

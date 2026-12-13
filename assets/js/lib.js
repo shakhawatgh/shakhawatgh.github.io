@@ -1,5 +1,5 @@
 // Shared helpers: escaping, formatting, icons, photos and fallback artwork.
-import { ICONS } from './icons.js?v=20261213c';
+import { ICONS } from './icons.js?v=20261213d';
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const has = (v) => (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== '');

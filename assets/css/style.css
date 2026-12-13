@@ -701,6 +701,7 @@ a.lrow:hover h3, a.lrow:hover h4 { color: var(--moss); }
   .nav-cta { padding: 7px 13px !important; }
 }
 @media (max-width: 900px) {
+  .hero::before { background: linear-gradient(180deg, rgba(5, 15, 10, .62) 0%, rgba(5, 15, 10, .45) 45%, rgba(9, 25, 18, .62) 75%, var(--bg) 100%); }
   .home-side { order: 2; margin-top: 44px; }
   .home-tags i { margin: 0 .12em; }
 }
