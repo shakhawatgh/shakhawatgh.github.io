@@ -42,9 +42,14 @@ function stats(d) {
 }
 
 /* ================================================================ shared blocks */
-function credit(d, src) {
-  const c = list(d.credits).find((x) => has(x.image) && x.image === src);
-  return c ? `<a class="credit" href="${esc(c.url)}" target="_blank" rel="noopener">Photo: ${esc(c.text)} · ${esc(c.license)}</a>` : '';
+// Background photos that slide one by one behind the top of each main page.
+function bgSlides(d, page) {
+  const bgs = list(d.backgrounds).filter(has);
+  if (!bgs.length) return '';
+  const order = ['home', 'about', 'research', 'projects', 'experience', 'education', 'contact'];
+  const start = Math.max(0, order.indexOf(page)) % bgs.length;
+  const pics = bgs.slice(start).concat(bgs.slice(0, start));
+  return `<div class="hero-media bg-show" aria-hidden="true">${pics.map((u, i) => `<div class="bg-slide${i === 0 ? ' is-on' : ''}"><img ${i === 0 ? 'src' : 'data-src'}="${esc(u)}" alt=""${i === 0 ? ' fetchpriority="high"' : ''} onload="this.classList.add('loaded')"></div>`).join('')}</div>`;
 }
 
 function hero(d, { page, title, lead, crumbs = [], extra = '', detail = false, photo = '', artOpts = null, cover }) {
@@ -52,7 +57,8 @@ function hero(d, { page, title, lead, crumbs = [], extra = '', detail = false, p
   const src = cover ?? cfg.cover;
   const media = photo
     ? `<div class="hero-media" data-photo="${esc(photo)}">${artOpts ? art(artOpts) : ''}</div>`
-    : has(src) ? `<div class="hero-media"><img src="${esc(src)}" alt="" fetchpriority="high" onload="this.classList.add('loaded')"></div>` : '';
+    : has(cover) ? `<div class="hero-media"><img src="${esc(cover)}" alt="" fetchpriority="high" onload="this.classList.add('loaded')"></div>`
+    : bgSlides(d, page) || (has(src) ? `<div class="hero-media"><img src="${esc(src)}" alt="" fetchpriority="high" onload="this.classList.add('loaded')"></div>` : '');
   const crumbHtml = crumbs.length ? `<nav class="crumbs fade-up" aria-label="Breadcrumb"><a href="index.html">Home</a>${crumbs.map((c, i) =>
     `<span class="sep">/</span>${i === crumbs.length - 1 ? `<span aria-current="page">${esc(c.label)}</span>` : `<a href="${esc(c.href)}">${esc(c.label)}</a>`}`).join('')}</nav>` : '';
   return `
@@ -64,7 +70,6 @@ function hero(d, { page, title, lead, crumbs = [], extra = '', detail = false, p
       ${has(lead ?? cfg.lead) ? `<p class="hero-lead fade-up" style="--d:.35s">${fmt(lead ?? cfg.lead)}</p>` : ''}
       ${extra}
     </div>
-    ${!photo && has(src) ? credit(d, src) : ''}
   </section>`;
 }
 
@@ -156,7 +161,7 @@ export function home(d) {
 
   const html = `
   <section class="hero home">
-    <div class="hero-media"><img src="${esc(d.pages?.home?.cover || '')}" alt="" fetchpriority="high" onload="this.classList.add('loaded')"></div>
+    ${bgSlides(d, 'home')}
     <canvas class="fireflies" aria-hidden="true"></canvas>
     <div class="wrap home-grid">
       <div>
@@ -179,7 +184,6 @@ export function home(d) {
       <span class="now-pos">${icon('map-pin')}<span>${has(p.unit) ? `${esc(p.unit)}, ` : ''}<b>${esc(p.organization_short || p.organization || '')}</b>${has(p.location) ? ` · ${esc(p.location)}` : ''}</span></span>
       <span class="scroll-cue">Scroll<span class="bar"></span></span>
     </div></div>
-    ${credit(d, d.pages?.home?.cover)}
   </section>
 
   ${has(words) ? `

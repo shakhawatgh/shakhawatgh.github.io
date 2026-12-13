@@ -269,6 +269,36 @@ export function showcase(root) {
   paint(); sync();
 }
 
+/* ---------------------------------------------------------------- page-top backgrounds: own photos slide in one by one */
+export function heroSlides(root) {
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.bg-slide')];
+  const n = slides.length, HOLD = 5000;
+  if (n < 2 || reduced) return;
+  let i = 0, timer = null;
+  const load = (k) => { const im = slides[(k + n) % n].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+  const place = (el, x, animate) => {
+    el.style.transition = animate ? '' : 'none';
+    el.style.transform = `translate3d(${x}%,0,0)`;
+    if (!animate) void el.offsetWidth;
+  };
+  slides.forEach((s, k) => place(s, k === 0 ? 0 : 100, false));
+  load(1);
+  const next = () => {
+    const k = (i + 1) % n, out = slides[i], inn = slides[k];
+    load(k); load(k + 1);
+    place(inn, 100, false);
+    place(inn, 0, true);
+    place(out, -100, true);
+    out.classList.remove('is-on'); inn.classList.add('is-on');
+    i = k; tick();
+  };
+  // Wait for the next photo to finish loading so it never slides in blank.
+  const tick = () => { timer = setTimeout(() => { const im = slides[(i + 1) % n].querySelector('img'); if (im.complete && im.naturalWidth) next(); else im.addEventListener('load', next, { once: true }); }, HOLD); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); timer = null; } else if (!timer) tick(); });
+  tick();
+}
+
 /* ---------------------------------------------------------------- project filters (FLIP) */
 export function filters(bar, grid) {
   if (!bar || !grid) return;

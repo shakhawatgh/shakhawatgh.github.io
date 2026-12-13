@@ -85,14 +85,24 @@ highlights:
   - { src: "assets/img/highlights/7.jpg", caption: "Presenting the nature-based slope stabilization guideline at the validation workshop, Cox's Bazar" }
   - { src: "assets/img/highlights/8.jpg", caption: "Planting a seedling on a hill slope" }
 
+# Background photos (my own) that slide one by one behind the top of each main page (in assets/img/backgrounds/).
+backgrounds:
+  - "assets/img/backgrounds/1.jpg"
+  - "assets/img/backgrounds/2.jpg"
+  - "assets/img/backgrounds/3.jpg"
+  - "assets/img/backgrounds/4.jpg"
+  - "assets/img/backgrounds/5.jpg"
+  - "assets/img/backgrounds/6.jpg"
+  - "assets/img/backgrounds/7.jpg"
+
 pages:
-  home:       { cover: "assets/img/covers/sitakunda.jpg" }
-  about:      { title: "About",      lead: "Forest ecologist, restoration practitioner and lifelong learner.",                               cover: "assets/img/covers/lawachara.jpg" }
-  research:   { title: "Research",   lead: "Understanding forest ecosystems to conserve biodiversity and manage natural resources wisely.", cover: "assets/img/covers/madhupur.jpg" }
-  projects:   { title: "Projects",   lead: "Restoration, biodiversity, carbon and forest management work across Bangladesh.",              cover: "assets/img/covers/mangrove.jpg" }
-  experience: { title: "Experience", lead: "Research and field roles from hill forests and mangroves to city streets.",                     cover: "assets/img/covers/sitakunda.jpg" }
-  education:  { title: "Education",  lead: "Training in forestry, ecology and environmental science.",                                      cover: "assets/img/covers/lawachara.jpg" }
-  contact:    { title: "Contact",    lead: "Open to research collaborations, graduate research opportunities and consultancy." ,           cover: "assets/img/covers/madhupur.jpg" }
+  home:       { }
+  about:      { title: "About",      lead: "Forest ecologist, restoration practitioner and lifelong learner." }
+  research:   { title: "Research",   lead: "Understanding forest ecosystems to conserve biodiversity and manage natural resources wisely." }
+  projects:   { title: "Projects",   lead: "Restoration, biodiversity, carbon and forest management work across Bangladesh." }
+  experience: { title: "Experience", lead: "Research and field roles from hill forests and mangroves to city streets." }
+  education:  { title: "Education",  lead: "Training in forestry, ecology and environmental science." }
+  contact:    { title: "Contact",    lead: "Open to research collaborations, graduate research opportunities and consultancy."  }
 
 # ---------------------------------------------------------------------
 #  RESEARCH
@@ -953,10 +963,3 @@ contact:
   text: "I welcome conversations about research collaborations, graduate research positions and consultancy in forest ecology, biodiversity, restoration and carbon assessment."
   email: "shakhawat49cu@gmail.com"
   open_to: ["Research collaborations", "Graduate research (M.Sc. / PhD)", "Consultancy & field assessments", "Restoration & NbS projects"]
-
-# Banner photo credits (shown in the footer). Keep these if you keep the photos.
-credits:
-  - { image: "assets/img/covers/sitakunda.jpg", text: "Sitakunda Eco Park canopy, Sultan Sunnny",     license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_forest_canopy_and_waterfall,_Sitakunda_Eco_Park%E2%81%A0.jpg" }
-  - { image: "assets/img/covers/lawachara.jpg", text: "Lawachara Forest, Abdulmominbd",              license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Lawachara_Forest.jpg" }
-  - { image: "assets/img/covers/madhupur.jpg", text: "Madhupur National Forest canopy, Sharifulislamrony", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:A_vast_canopy_coverage_on_the_Madhupr_National_Forest.jpg" }
-  - { image: "assets/img/covers/mangrove.jpg", text: "Mangrove vegetation of the Sundarbans, Kingshuk Mondal", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Mangrove_Vegetation_of_Sundarban,_West_Bengal,_India_04.jpg" }

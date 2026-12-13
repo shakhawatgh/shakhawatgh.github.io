@@ -2,7 +2,7 @@
 // You should not need to edit this file. Edit content.yml instead.
 import { load } from './vendor/js-yaml.mjs';
 import { esc, has, list, icon, ext, hydrateMedia } from './lib.js';
-import { reveal, chrome, pageTransitions, cursorBadge } from './fx.js';
+import { reveal, chrome, pageTransitions, cursorBadge, heroSlides } from './fx.js';
 import * as pages from './pages.js';
 
 const PAGE = document.body.dataset.page || 'home';
@@ -60,6 +60,7 @@ async function init() {
     document.querySelectorAll('.brand-name').forEach((el) => { el.textContent = name || el.textContent; });
 
     hydrateMedia(main);
+    heroSlides(main.querySelector('.bg-show'));
     requestAnimationFrame(() => reveal(document));
     cursorBadge();
     await out.after?.();
