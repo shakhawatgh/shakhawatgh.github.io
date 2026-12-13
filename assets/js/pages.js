@@ -87,12 +87,11 @@ function projectCard(d, p, { wide = false, i = 0 } = {}) {
   </a>`;
 }
 
-function gallerySection(title, folder, captions) {
+function gallerySection(folder, captions) {
   return `
-  <div class="split2" data-gallery="${esc(folder)}" data-captions="${esc(JSON.stringify(list(captions)))}" hidden>
-    <aside class="side"><span class="kicker">Field photos</span><h2>${title}</h2></aside>
-    <div class="gallery-host"></div>
-  </div>`;
+  <section class="section tight photo-show" data-gallery="${esc(folder)}" data-captions="${esc(JSON.stringify(list(captions)))}" hidden>
+    <div class="wrap"><div class="gallery-host"></div></div>
+  </section>`;
 }
 
 function showcaseHtml(photos, caps) {
@@ -112,7 +111,6 @@ function showcaseHtml(photos, caps) {
       </div>
     </div>
     <div class="sc-bars" aria-hidden="true">${photos.map(() => '<span><i></i></span>').join('')}</div>
-    <div class="sc-thumbs">${photos.map((u, i) => `<button class="sc-thumb${i === 0 ? ' is-on' : ''}" aria-label="Show photo ${i + 1}"><img data-src="${esc(u)}" alt=""></button>`).join('')}</div>
   </div>`;
 }
 
@@ -125,12 +123,9 @@ async function fillGallery(d) {
   const photos = await discoverGallery(folder, max);
   const target = host.querySelector('.gallery-host');
   if (photos.length) {
-    const grid = `<div class="gallery">${photos.map((u, i) => `<figure class="pop" style="--i:${i % 3}"><img src="${esc(u)}" alt="${esc(caps[i] || `Photo ${i + 1}`)}" loading="lazy" decoding="async">${has(caps[i]) ? `<figcaption>${esc(caps[i])}</figcaption>` : ''}</figure>`).join('')}</div>`;
-    target.innerHTML = (photos.length >= 3 ? showcaseHtml(photos, caps) : '') + grid;
+    target.innerHTML = showcaseHtml(photos, caps);
     host.hidden = false;
-    const figs = [...target.querySelectorAll('.gallery figure')];
-    lightbox(figs);
-    showcase(target.querySelector('.showcase'), figs);
+    showcase(target.querySelector('.showcase'));
   } else if (params.has('photos')) {
     const slots = ['cover', '1', '2', '3', '4', '5'];
     target.innerHTML = `<p class="note">${icon('camera')}Photo upload guide (only you see this, because the address ends with <code>&amp;photos</code>). Upload JPG files with exactly these names:</p>
@@ -470,6 +465,7 @@ function projectDetail(d, id) {
     photo: `${folder}/cover|${folder}/1`, artOpts: { color: catColor(p.category, cats), iconName: catIcon(p.category), seed: p.id },
     extra: `<div class="hero-meta fade-up" style="--d:.45s">${has(p.status) ? `<span class="pill ${/ongoing/i.test(p.status) ? '' : 'sun'}"><span class="dot"></span>${esc(p.status)}</span>` : ''}${has(p.category) ? `<span class="pill">${esc(p.category)}</span>` : ''}</div>`,
   })}
+  ${gallerySection(folder, p.captions)}
   <section class="section tight">
     <div class="wrap">
       <dl class="meta-strip fade-up">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -506,7 +502,6 @@ function projectDetail(d, id) {
         <aside class="side"><span class="kicker">Results</span><h2>What came <em>out of it</em></h2></aside>
         <ul class="leafs">${list(p.results).map((r) => `<li class="fade-up">${fmt(r)}</li>`).join('')}</ul>
       </div>` : ''}
-      ${gallerySection('From the <em>field</em>', folder, p.captions)}
       ${site || roles.length ? `
       <div class="split2">
         <aside class="side"><span class="kicker">Where</span><h2>${esc(site?.name || p.location || 'Location')}</h2>${roles.length ? `<p>Part of my role as ${roles.map((r) => `<a class="inline" href="${roleHref(r)}">${esc(r.role)}, ${esc(r.org_short || r.org)}</a>`).join(' and ')}.</p>` : ''}</aside>
@@ -597,6 +592,7 @@ function roleDetail(d, id) {
     photo, artOpts: { color: '#b9da8f', iconName: 'briefcase', seed: e.id },
     extra: `<div class="hero-meta fade-up" style="--d:.45s"><span class="pill">${icon('building-2')}${linkify(e.url, esc(e.org_short || e.org))}</span><span class="pill">${icon('calendar')}${when(e)}</span></div>`,
   })}
+  ${gallerySection(folder, e.captions)}
   <section class="section tight">
     <div class="wrap"><dl class="meta-strip fade-up">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
   </section>
@@ -612,7 +608,6 @@ function roleDetail(d, id) {
         <aside class="side"><span class="kicker">Projects</span><h2>Work in <em>this role</em></h2></aside>
         <div class="rel">${projs.map((p, k) => projectCard(d, p, { i: k })).join('')}</div>
       </div>` : ''}
-      ${gallerySection('At <em>work</em>', folder, e.captions)}
       ${site ? `
       <div class="split2">
         <aside class="side"><span class="kicker">Where</span><h2>${esc(site.name)}</h2><p>${esc(site.label || '')}</p></aside>
