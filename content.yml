@@ -594,7 +594,11 @@ projects:
     results:
       - "Household conflict data and elephant movement records delivered to IUCN."
     methods: ["Household survey", "Wildlife tracking"]
-    captions: []
+    captions:
+      - "Eroded ground beside a fence marking an elephant movement path"
+      - "Field visit, elephant in a forest camp"
+      - "Looking over the fields with a response team member"
+      - "A deep path cut between hills"
 
   - id: miyawaki
     title: "Teijin–IFESCU Miyawaki Forest, University of Chittagong"
