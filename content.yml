@@ -439,7 +439,18 @@ projects:
       - "Regional dataset of nature-based solution elements for mangrove restoration compiled."
       - "Findings presented to the project team."
     methods: ["Mangrove assessment", "Soil & water testing", "FGD & KII"]
-    captions: []
+    captions:
+      - "Measuring a mangrove tree's girth among the pneumatophores"
+      - "A mangrove creek on the coast"
+      - "Presenting the assessment in the office"
+      - "Team conversation at the CPE office"
+      - "Presenting the field assessment"
+      - "Surveying a riverside mudflat"
+      - "Boat trip through mangrove patches"
+      - "Presenting the mangrove patches explored"
+      - "River with a mangrove bank and an embankment"
+      - "Team discussion around the whiteboard"
+      - "Presenting photos from the field assessment"
 
   - id: urban-trees
     title: "Urban Tree Inventory of Chittagong City Corporation"
